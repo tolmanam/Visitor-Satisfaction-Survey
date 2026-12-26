@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Generates a complete KiCad 8/9/10 project (nature_center_carrier) for the
-Nature Center GPS Button-Logging Carrier Board with:
-  - U1: Waveshare RP2350-USB-A (2x 1x09 2.54mm female sockets, 15.24mm row spacing)
-  - U2: 40-pin Pico Stack (2x 1x20 2.54mm female sockets, 17.78mm row spacing)
+Nature Center GPS Button-Logging Carrier Board with true physical outlines:
+  - U1: Waveshare RP2350-USB-A (17.50mm x 33.00mm board, 2x 1x09 2.54mm sockets, 15.24mm row spacing)
+  - U2: 40-pin Pico Stack (21.00mm x 51.00mm board, 2x 1x20 2.54mm sockets, 17.78mm row spacing)
   - J1: Adafruit USB-C Breakout PID 4090 (1x06 2.54mm female socket)
   - J2: Door Interlock Roller-Lever Switch (1x02 JST-XH 2.54mm vertical header)
   - J3: 5x Arcade Button Switches (1x06 JST-XH 2.54mm vertical header)
@@ -17,6 +17,10 @@ import uuid
 
 PROJECT_DIR = "nature_center_carrier"
 PROJECT_NAME = "nature_center_carrier"
+
+# Physical row-to-row center spacing (in mm)
+RP2350_ROW_SPACING = 15.24   # 0.600" (6x 2.54mm columns) on 17.50mm wide Waveshare RP2350-USB-A
+PICO40_ROW_SPACING = 17.78   # 0.700" (7x 2.54mm columns) on 21.00mm wide Pico HAT stack
 
 
 def uid():
@@ -121,7 +125,7 @@ def sch_text(txt, x, y):
 
 def make_sch():
     blocks = [
-        ("U1: Waveshare RP2350-USB-A (2x 1x09 Socket)", 30, 30, [
+        ("U1: Waveshare RP2350-USB-A (17.5x33mm, 2x 1x09 Socket)", 30, 30, [
             ("1: 5V", "VSYS_MCU"),
             ("2: GND", "GND"),
             ("3: 3V3", "+3V3"),
@@ -141,7 +145,7 @@ def make_sch():
             ("17: GP1 (GPS_RX)", "GPS_RX_GP1"),
             ("18: GP0 (GPS_TX)", "GPS_TX_GP0"),
         ]),
-        ("U2: 40-Pin Pico Stack (UPS-B + GPS-L76K)", 125, 30, [
+        ("U2: 40-Pin Pico Stack (21x51mm, UPS-B + GPS-L76K)", 130, 30, [
             ("Pin 1: GP0 (UART0_TX)", "GPS_TX_GP0"),
             ("Pin 2: GP1 (UART0_RX)", "GPS_RX_GP1"),
             ("Pin 3: GND", "GND"),
@@ -151,16 +155,16 @@ def make_sch():
             ("Pin 39: VSYS (UPS Out)", "VSYS_UPS"),
             ("Pin 40: VBUS (5V In)", "VBUS_IN"),
         ]),
-        ("J1: Adafruit USB-C Breakout (PID 4090)", 125, 95, [
+        ("J1: Adafruit USB-C Breakout (PID 4090)", 130, 95, [
             ("1: VBUS", "VBUS_IN"),
             ("2: GND", "GND"),
             ("3-6: CC1/CC2/D+/D- (NC)", ""),
         ]),
-        ("J2: Door Interlock Switch (1x02 JST-XH)", 125, 130, [
+        ("J2: Door Interlock Switch (1x02 JST-XH)", 130, 130, [
             ("1: COM (VSYS from UPS)", "VSYS_UPS"),
             ("2: NO (Switched 5V to MCU)", "VSYS_MCU"),
         ]),
-        ("J3: 5x Arcade Button Switches (1x06 JST-XH)", 220, 30, [
+        ("J3: 5x Arcade Button Switches (1x06 JST-XH)", 225, 30, [
             ("1: BTN1_NO", "BTN1_GP4"),
             ("2: BTN2_NO", "BTN2_GP5"),
             ("3: BTN3_NO", "BTN3_GP6"),
@@ -168,7 +172,7 @@ def make_sch():
             ("5: BTN5_NO", "BTN5_GP8"),
             ("6: COM_GND", "GND"),
         ]),
-        ("J4: 5x Arcade Button LEDs (1x06 JST-XH)", 220, 85, [
+        ("J4: 5x Arcade Button LEDs (1x06 JST-XH)", 225, 85, [
             ("1: LED1+", "LED1_GP9"),
             ("2: LED2+", "LED2_GP10"),
             ("3: LED3+", "LED3_GP26"),
@@ -176,7 +180,7 @@ def make_sch():
             ("5: LED5+", "LED5_GP28"),
             ("6: LED_GND", "GND"),
         ]),
-        ("J5: Passive Piezo Buzzer (1x02 JST-XH)", 220, 140, [
+        ("J5: Passive Piezo Buzzer (1x02 JST-XH)", 225, 140, [
             ("1: BUZZER+", "BUZZER_GP29"),
             ("2: BUZZER-", "GND"),
         ]),
@@ -195,14 +199,14 @@ def make_sch():
     return f"""(kicad_sch
   (version 20231120)
   (generator "nature_center_carrier_gen")
-  (generator_version "1.0")
+  (generator_version "1.1")
   (uuid "{uid()}")
   (paper "A4")
   (title_block
     (title "Nature Center GPS Button-Logging Carrier PCB")
     (date "2026-12-26")
-    (rev "1.0")
-    (comment 1 "Waveshare RP2350-USB-A + Pico-UPS-B + Pico-GPS-L76K")
+    (rev "1.1")
+    (comment 1 "Waveshare RP2350-USB-A (17.5x33mm) + Pico-UPS-B + Pico-GPS-L76K")
     (comment 2 "JST-XH 2.54mm Field Harnesses + Door Interlock Switch")
   )
 {body}
@@ -210,7 +214,7 @@ def make_sch():
 """
 
 
-def pad_thru(num, x, y, net_name, drill=1.0, size=1.7, shape="oval"):
+def pad_thru(num, x, y, net_name, drill=1.0, size=1.65, shape="oval"):
     net_id = NET_MAP.get(net_name, 0)
     if num == "1" and shape == "oval":
         shape = "rect"
@@ -221,7 +225,7 @@ def pad_thru(num, x, y, net_name, drill=1.0, size=1.7, shape="oval"):
     )"""
 
 
-def fp_silk_rect(x1, y1, x2, y2, layer="F.SilkS", width=0.15):
+def fp_rect(x1, y1, x2, y2, layer="F.SilkS", width=0.15):
     lines = []
     pts = [(x1, y1, x2, y1), (x2, y1, x2, y2), (x2, y2, x1, y2), (x1, y2, x1, y1)]
     for ax, ay, bx, by in pts:
@@ -241,42 +245,56 @@ def fp_text(kind, text, x, y, layer="F.SilkS"):
     )
 
 
-def make_footprint_dual_row(ref, val, lib_name, x, y, rows, row_spacing, pin_nets, silk_pad=1.5):
+def make_footprint_dual_row(
+    ref, val, lib_name, x, y, rows, row_spacing,
+    board_w, board_h, pin_nets, top_overhang=None
+):
+    """Creates a dual-row 2.54mm socket footprint with true physical board outline."""
     pads = []
     for i in range(rows):
-        px = 0.0
-        py = i * 2.54
-        pads.append(pad_thru(str(i + 1), px, py, pin_nets[i]))
+        pads.append(pad_thru(str(i + 1), 0.0, i * 2.54, pin_nets[i]))
     for i in range(rows):
-        px = row_spacing
-        py = (rows - 1 - i) * 2.54
-        pads.append(pad_thru(str(rows + i + 1), px, py, pin_nets[rows + i]))
+        pads.append(pad_thru(str(rows + i + 1), row_spacing, (rows - 1 - i) * 2.54, pin_nets[rows + i]))
 
-    h = (rows - 1) * 2.54
-    outline = fp_silk_rect(-silk_pad, -silk_pad, row_spacing + silk_pad, h + silk_pad)
-    t_ref = fp_text("reference", ref, row_spacing / 2.0, -3.2)
-    t_val = fp_text("value", val, row_spacing / 2.0, h + 3.2, "F.Fab")
+    pin_span_h = (rows - 1) * 2.54
+    side_margin = (board_w - row_spacing) / 2.0
+    if top_overhang is None:
+        top_overhang = (board_h - pin_span_h) / 2.0
+    bot_overhang = board_h - pin_span_h - top_overhang
+
+    x1 = -side_margin
+    x2 = row_spacing + side_margin
+    y1 = -top_overhang
+    y2 = pin_span_h + bot_overhang
+
+    # True physical board outline on F.Fab and silkscreen outline just outside
+    fab_box = fp_rect(x1, y1, x2, y2, layer="F.Fab", width=0.12)
+    silk_box = fp_rect(x1 - 0.15, y1 - 0.15, x2 + 0.15, y2 + 0.15, layer="F.SilkS", width=0.15)
+    t_ref = fp_text("reference", ref, row_spacing / 2.0, y1 - 2.0)
+    t_val = fp_text("value", val, row_spacing / 2.0, y2 + 2.2, "F.Fab")
 
     return f"""  (footprint "{lib_name}" (layer "F.Cu")
     (at {x:.3f} {y:.3f})
     (uuid "{uid()}")
 {t_ref}
 {t_val}
-{outline}
+{fab_box}
+{silk_box}
 {chr(10).join(pads)}
   )"""
 
 
 def make_footprint_single_row(ref, val, lib_name, x, y, pin_nets, is_jst=True):
+    """Creates a 1xN 2.54mm vertical header/socket footprint."""
     pads = []
     for i, net in enumerate(pin_nets):
         pads.append(pad_thru(str(i + 1), 0.0, i * 2.54, net))
 
     h = (len(pin_nets) - 1) * 2.54
     if is_jst:
-        outline = fp_silk_rect(-2.45, -2.45, 3.30, h + 2.45)
+        outline = fp_rect(-2.45, -2.45, 3.30, h + 2.45)
     else:
-        outline = fp_silk_rect(-1.40, -1.40, 1.40, h + 1.40)
+        outline = fp_rect(-1.40, -1.40, 1.40, h + 1.40)
 
     t_ref = fp_text("reference", ref, 0.5, -4.0)
     t_val = fp_text("value", val, 0.5, h + 4.0, "F.Fab")
@@ -321,6 +339,8 @@ def make_pcb():
             f'(stroke (width 0.15) (type solid)) (layer "Edge.Cuts") (uuid "{uid()}"))'
         )
 
+    # U1: Waveshare RP2350-USB-A (17.50mm wide x 33.00mm long, 15.24mm row spacing)
+    # Top overhang ~11.0mm accounts for the onboard USB-A receptacle above pin 1
     u1_nets = [
         "VSYS_MCU", "GND", "+3V3", "BUZZER_GP29", "LED5_GP28",
         "LED4_GP27", "LED3_GP26", "LED2_GP10", "LED1_GP9",
@@ -330,9 +350,11 @@ def make_pcb():
     u1 = make_footprint_dual_row(
         "U1", "Waveshare_RP2350_USB_A",
         "Connector_PinSocket_2.54mm:PinSocket_2x09_P2.54mm_Vertical",
-        62.0, 56.0, 9, 15.24, u1_nets, silk_pad=2.8
+        62.0, 58.0, 9, RP2350_ROW_SPACING,
+        board_w=17.50, board_h=33.00, pin_nets=u1_nets, top_overhang=11.0
     )
 
+    # U2: Standard 40-pin Pico Stack (21.00mm wide x 51.00mm long, 17.78mm row spacing)
     u2_nets = [""] * 40
     u2_nets[0] = "GPS_TX_GP0"   # Pin 1: GP0
     u2_nets[1] = "GPS_RX_GP1"   # Pin 2: GP1
@@ -352,33 +374,39 @@ def make_pcb():
     u2 = make_footprint_dual_row(
         "U2", "Pico_40Pin_Stack_UPS_GPS",
         "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical",
-        95.0, 52.0, 20, 17.78, u2_nets, silk_pad=1.6
+        95.0, 52.0, 20, PICO40_ROW_SPACING,
+        board_w=21.00, board_h=51.00, pin_nets=u2_nets
     )
 
+    # J1: Adafruit USB-C Breakout PID 4090 (1x06 2.54mm socket)
     j1 = make_footprint_single_row(
         "J1", "Adafruit_USBC_4090",
         "Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical",
         62.0, 92.0, ["VBUS_IN", "GND", "", "", "", ""], is_jst=False
     )
 
+    # J2: Door Interlock Switch (1x02 JST-XH)
     j2 = make_footprint_single_row(
         "J2", "Door_Interlock_JST_XH_2P",
         "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.54mm_Vertical",
         78.0, 92.0, ["VSYS_UPS", "VSYS_MCU"], is_jst=True
     )
 
+    # J3: 5x Arcade Button Switches (1x06 JST-XH)
     j3 = make_footprint_single_row(
         "J3", "Arcade_Buttons_SW_JST_XH_6P",
         "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.54mm_Vertical",
         135.0, 52.0, ["BTN1_GP4", "BTN2_GP5", "BTN3_GP6", "BTN4_GP7", "BTN5_GP8", "GND"], is_jst=True
     )
 
+    # J4: 5x Arcade Button LEDs (1x06 JST-XH)
     j4 = make_footprint_single_row(
         "J4", "Arcade_Buttons_LED_JST_XH_6P",
         "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.54mm_Vertical",
         135.0, 76.0, ["LED1_GP9", "LED2_GP10", "LED3_GP26", "LED4_GP27", "LED5_GP28", "GND"], is_jst=True
     )
 
+    # J5: Passive Piezo Buzzer (1x02 JST-XH)
     j5 = make_footprint_single_row(
         "J5", "Piezo_Buzzer_JST_XH_2P",
         "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.54mm_Vertical",
@@ -395,7 +423,7 @@ def make_pcb():
     return f"""(kicad_pcb
   (version 20240108)
   (generator "nature_center_carrier_gen")
-  (generator_version "1.0")
+  (generator_version "1.1")
   (general
     (thickness 1.6)
     (legacy_teardrops no)
@@ -446,8 +474,7 @@ def main():
         f.write(make_sch())
     with open(os.path.join(PROJECT_DIR, f"{PROJECT_NAME}.kicad_pcb"), "w") as f:
         f.write(make_pcb())
-    print(f"Created KiCad project in ./{PROJECT_DIR}/")
-    print(f"Open ./{PROJECT_DIR}/{PROJECT_NAME}.kicad_pro in KiCad 10.")
+    print(f"Updated KiCad project in ./{PROJECT_DIR}/ (U1: 17.50x33.00mm, 15.24mm spacing; U2: 21.00x51.00mm, 17.78mm spacing)")
 
 
 if __name__ == "__main__":
