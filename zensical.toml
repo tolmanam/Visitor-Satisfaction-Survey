@@ -1,7 +1,10 @@
 [project]
-site_url = "https://www.example.com/"
+site_url = "https://tolmanam.github.io/Visitor-Satisfaction-Survey/"
 site_name = "Nature Center GPS Button Logger"
 site_description = "Hardware, firmware, testing, and AI agent documentation for the RP2350-USB-A Visitor Satisfaction Survey logging units."
+repo_url = "https://github.com/tolmanam/Visitor-Satisfaction-Survey"
+repo_name = "tolmanam/Visitor-Satisfaction-Survey"
+edit_uri = "edit/main/docs/"
 
 nav = [
   { "Overview" = "index.md" },
