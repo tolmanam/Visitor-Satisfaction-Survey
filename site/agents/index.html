@@ -1,0 +1,1231 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Hardware, firmware, testing, and AI agent documentation for the RP2350-USB-A Visitor Satisfaction Survey logging units.">
+      
+      
+      
+        <link rel="canonical" href="https://www.example.com/agents/">
+      
+      
+      
+      
+        <link rel="prev" href="./..">
+      
+      
+        <link rel="next" href="./llms.txt">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Agent Guide - Nature Center GPS Button Logger</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Nature Center GPS Button Logger" class="md-header__button md-logo" aria-label="Nature Center GPS Button Logger" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Nature Center GPS Button Logger
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Agent Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Nature Center GPS Button Logger" class="md-nav__button md-logo" aria-label="Nature Center GPS Button Logger" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Nature Center GPS Button Logger
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="././" class="md-nav__link md-nav__link--active">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  For AI Agents
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  For AI Agents
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./llms.txt" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compact Context (llms.txt)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Hardware
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Hardware
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/architecture/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-cpu" viewBox="0 0 24 24"><path d="M12 20v2M12 2v2M17 20v2M17 2v2M2 12h2M2 17h2M2 7h2M20 12h2M20 17h2M20 7h2M7 20v2M7 2v2"/><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="8" height="8" x="8" y="8" rx="1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture & Power
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/pinout/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-cable" viewBox="0 0 24 24"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1zM17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10M21 21v-2M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2zM7 5V3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Pinout & Reconciliation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/carrier-pcb/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circuit-board" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M11 9h4a2 2 0 0 0 2-2V3"/><circle cx="9" cy="9" r="2"/><path d="M7 21v-4a2 2 0 0 1 2-2h4"/><circle cx="15" cy="15" r="2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Carrier PCB & KiCad
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Firmware
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Firmware
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/architecture/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/build-and-flash/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-terminal" viewBox="0 0 24 24"><path d="M12 19h8M4 17l6-6-6-6"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Build & Flash
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/usb-msc-fixes/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-bug" viewBox="0 0 24 24"><path d="M12 20v-9M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4zM14.12 3.88 16 2"/><path d="M21 21a4 4 0 0 0-3.81-4M21 5a4 4 0 0 1-3.55 3.97M22 13h-4M3 21a4 4 0 0 1 3.81-4M3 5a4 4 0 0 0 3.55 3.97M6 13H2M8 2l1.88 1.88M9 7.13V6a3 3 0 1 1 6 0v1.13"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  RP2350 PIO-USB Fixes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Testing
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/qualification-plan/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Qualification Plan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-milestone" viewBox="0 0 24 24"><path d="M12 13v8M12 3v3M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Roadmap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#verified-environment-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Verified Environment &amp; Constraints
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#non-negotiable-hardware-firmware-invariants" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Non-Negotiable Hardware &amp; Firmware Invariants
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-files-to-inspect-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Key Files to Inspect First
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#standard-build-verification-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Standard Build &amp; Verification Commands
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expected-baseline-numbers-dec-24-2026-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Expected Baseline Numbers (Dec 24, 2026 Build)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-next-actions-for-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recommended Next Actions for Agents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="././" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    For AI Agents
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="ai-agent-guide-operating-context">AI Agent Guide &amp; Operating Context<a class="headerlink" href="#ai-agent-guide-operating-context" title="Permanent link">&para;</a></h1>
+<p>This page is written specifically for AI coding/hardware agents working in <code>/home/amtolma/sandbox/nature-center</code>. It separates <strong>verified workspace state</strong> from <strong>planned work</strong> and highlights non-obvious traps that cost hours if rediscovered from scratch.</p>
+<div class="admonition warning">
+<p class="admonition-title">Handoff vs. Current Workspace State</p>
+<p>The original handoff summary described the USB-A Host linker mismatch as an active blocker. <strong>That blocker is already resolved in the workspace.</strong> <code>usb_msc_test/build/usb_msc_test.uf2</code> (<code>112 KB</code>) builds cleanly (<code>83/83</code> targets, zero warnings). The next unverified gate is <strong>physical bench testing</strong> on hardware.</p>
+</div>
+<h2 id="verified-environment-constraints">Verified Environment &amp; Constraints<a class="headerlink" href="#verified-environment-constraints" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fact</th>
+<th style="text-align: left;">Value / Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Workspace Root</strong></td>
+<td style="text-align: left;"><code>/home/amtolma/sandbox/nature-center</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Active Firmware Project</strong></td>
+<td style="text-align: left;"><code>/home/amtolma/sandbox/nature-center/usb_msc_test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Docs Site</strong></td>
+<td style="text-align: left;">Zensical (<code>zensical.toml</code>, <code>docs/</code>, <code>uv</code> venv at <code>.venv</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dev Host</strong></td>
+<td style="text-align: left;">ChromeOS Crostini Linux container</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Build Tools</strong></td>
+<td style="text-align: left;">CMake <code>3.25.1</code>, Ninja <code>1.11.1</code>, <code>arm-none-eabi-gcc</code> <code>12.2.1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pico SDK</strong></td>
+<td style="text-align: left;"><code>PICO_SDK_PATH=/home/amtolma/opt/pico/pico-sdk</code> (TinyUSB <code>0.18.0</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Target Platform / Board</strong></td>
+<td style="text-align: left;"><code>PICO_PLATFORM=rp2350-arm-s</code>, <code>PICO_BOARD=pico2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vendored Libraries</strong></td>
+<td style="text-align: left;"><code>usb_msc_test/third_party/Pico-PIO-USB</code>, <code>usb_msc_test/third_party/fatfs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Flashing Constraint</strong></td>
+<td style="text-align: left;">Direct <code>/dev/sda1</code> mount fails in Crostini (<code>permission denied</code>). CMake-built <code>picotool</code> v2.3.1 has <code>PICOTOOL_NO_LIBUSB</code>. <strong>Always flash via <code>.uf2</code> drag-and-drop in ChromeOS Files to the <code>RP2350</code> drive.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sandbox Constraint</strong></td>
+<td style="text-align: left;">Sandboxed shell commands may not have <code>/home/amtolma/opt/pico/pico-sdk</code> mounted. Re-run only the <code>cmake --build</code> invocation with elevated permissions if it reports <code>pico-sdk not found</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="non-negotiable-hardware-firmware-invariants">Non-Negotiable Hardware &amp; Firmware Invariants<a class="headerlink" href="#non-negotiable-hardware-firmware-invariants" title="Permanent link">&para;</a></h2>
+<p>Violating any of these will cause silent failure, hardware damage, or broken builds:</p>
+<ol>
+<li><strong>TinyUSB <code>0.18.0</code> MCU Macro:</strong> Never set <code>CFG_TUSB_MCU</code> to <code>OPT_MCU_RP2350</code> in <code>tusb_config.h</code> — that macro does not exist in TinyUSB <code>0.18.0</code>. Use <code>OPT_MCU_RP2040</code> (the Pico SDK already passes <code>-DCFG_TUSB_MCU=OPT_MCU_RP2040</code>).</li>
+<li><strong>PIO-USB Root Hub Port is <code>1</code>, NOT <code>0</code>:</strong> TinyUSB's <code>hcd_pio_usb.c</code> hardcodes <code>#define RHPORT_OFFSET 1</code>. Passing <code>0</code> to <code>tuh_configure()</code> / <code>tuh_init()</code> underflows <code>uint8_t</code> (<code>0 - 1 = 255</code>) and corrupts memory. Always use:</li>
+<li><code>#define CFG_TUSB_RHPORT1_MODE (OPT_MODE_HOST | OPT_MODE_FULL_SPEED)</code> in <code>tusb_config.h</code></li>
+<li><code>#define BOARD_TUH_RHPORT 1</code> in <code>main.c</code></li>
+<li><strong><code>clk_sys</code> Must Be a Multiple of 12 MHz:</strong> RP2350 boots at <code>150 MHz</code>, which cannot cleanly divide to PIO-USB's <code>48 MHz</code>/<code>96 MHz</code> rates. Always call <code>set_sys_clock_khz(120000, true);</code> <strong>before</strong> <code>ws2812_init()</code> and <code>tuh_init()</code>.</li>
+<li><strong>PIO Block Separation:</strong> <code>pio0</code> (SM <code>0, 1, 2</code> + DMA ch <code>0</code>) is reserved for <code>Pico-PIO-USB</code> (<code>GP12</code>/<code>GP13</code>). Keep the onboard WS2812 RGB LED (<code>GP16</code>) on <code>pio1</code> (SM <code>0</code>).</li>
+<li><strong>Host-Only Mode Disables <code>pico_stdio_usb</code>:</strong> Keep <code>pico_enable_stdio_usb(usb_msc_test 0)</code> unless you explicitly implement dual-role USB (linking <code>tinyusb_device</code> on rhport <code>0</code> alongside <code>tinyusb_host</code> on rhport <code>1</code>). Keep <code>pico_enable_stdio_uart(usb_msc_test 0)</code> so debug <code>printf()</code> does not transmit garbage into GPS <code>UART0</code> (<code>GP0</code>/<code>GP1</code>).</li>
+<li><strong>Hardware Stacking &amp; Power:</strong> Waveshare RP2350-USB-A does <strong>not</strong> directly stack on Pico HATs. Only <code>Pico-UPS-B</code> and <code>Pico-GPS-L76K</code> stack on <code>U2</code> (40-pin Pico header). Do <strong>not</strong> modify <code>R13</code> on <code>Pico-UPS-B</code>. Keep the door interlock switch (<code>COM</code> → <code>NO</code>) on the <code>VSYS</code> rail between <code>Pico-UPS-B</code> (<code>VSYS_UPS</code>) and <code>RP2350-USB-A</code> (<code>VSYS_MCU</code>).</li>
+<li><strong>Pin Reconciliation (<code>GP26–GP29</code>):</strong> Target carrier PCB mapping is authoritative: <code>GP26–GP28</code> = <code>LED3–LED5</code>, <code>GP29</code> = passive piezo buzzer. The archived Arduino-Pico smoke test swapped <code>GP26</code> (buzzer) and <code>GP27</code> (external LED) — <strong>do not copy smoke-test pin constants blindly.</strong></li>
+<li><strong>KiCad Script Docstring vs. Code:</strong> In <code>generate_kicad_project.py</code>, the docstring mentions <code>100 mm × 80 mm</code>, but <code>make_pcb()</code> generates a <strong><code>105 mm × 80 mm</code></strong> outline (<code>Edge.Cuts</code> from <code>(50, 40)</code> to <code>(155, 120)</code>). Treat <code>105 × 80 mm</code> as the generated truth.</li>
+</ol>
+<h2 id="key-files-to-inspect-first">Key Files to Inspect First<a class="headerlink" href="#key-files-to-inspect-first" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Keeping docs in sync:</strong> After any firmware, hardware, pinout, PCB script, or config change, load and follow the project skill <strong><code>syncing-docs</code></strong> (<code>.agents/skills/syncing-docs/SKILL.md</code>) before reporting completion.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../../usb_msc_test/CMakeLists.txt">usb_msc_test/CMakeLists.txt</a></td>
+<td style="text-align: left;">Links <code>pico_pio_usb</code>, <code>tinyusb_host</code>, FatFS, and <code>hcd_pio_usb.c</code>; defines <code>PIO_USB_DP_PIN_DEFAULT=12</code> and <code>PIO_USB_USE_TINYUSB</code>; disables USB/UART stdio.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../usb_msc_test/tusb_config.h">usb_msc_test/tusb_config.h</a></td>
+<td style="text-align: left;">TinyUSB host-only config (<code>CFG_TUH_RPI_PIO_USB=1</code>, <code>CFG_TUSB_RHPORT1_MODE</code>, <code>CFG_TUH_MSC=1</code>, <code>CFG_TUH_HUB=1</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../usb_msc_test/main.c">usb_msc_test/main.c</a></td>
+<td style="text-align: left;"><code>120 MHz</code> clock init, <code>pio1</code> WS2812 status LED (<code>GP16</code>), <code>tuh_configure</code>/<code>tuh_init</code> on port <code>1</code>, <code>hello.txt</code> writer with retry &amp; full return-code checks.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../usb_msc_test/diskio.c">usb_msc_test/diskio.c</a></td>
+<td style="text-align: left;">FatFS disk driver over <code>tuh_msc_read10</code>/<code>tuh_msc_write10</code> with <code>5000 ms</code> timeout and disconnect guard.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../usb_msc_test/third_party/fatfs/source/ffconf.h">usb_msc_test/third_party/fatfs/source/ffconf.h</a></td>
+<td style="text-align: left;">FatFS config (<code>FF_CODE_PAGE=932</code>, <code>FF_USE_LFN=0</code>, <code>FF_MIN_SS=FF_MAX_SS=512</code>, <code>FF_FS_READONLY=0</code>, <code>FF_FS_NORTC=0</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../../zensical.toml">zensical.toml</a></td>
+<td style="text-align: left;">Documentation site configuration, navigation, and Markdown extensions.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="standard-build-verification-commands">Standard Build &amp; Verification Commands<a class="headerlink" href="#standard-build-verification-commands" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Rebuild firmware (incremental)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>/home/amtolma/sandbox/nature-center/usb_msc_test/build
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Verify firmware size and UF2 output</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>arm-none-eabi-size<span class="w"> </span>/home/amtolma/sandbox/nature-center/usb_msc_test/build/usb_msc_test.elf
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>ls<span class="w"> </span>-lh<span class="w"> </span>/home/amtolma/sandbox/nature-center/usb_msc_test/build/usb_msc_test.uf2
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># Verify PIO-USB HCD is linked and native RP2040 HCD is compiled out</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>arm-none-eabi-nm<span class="w"> </span>/home/amtolma/sandbox/nature-center/usb_msc_test/build/CMakeFiles/usb_msc_test.dir/home/amtolma/opt/pico/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040/hcd_rp2040.c.o<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>arm-none-eabi-nm<span class="w"> </span>/home/amtolma/sandbox/nature-center/usb_msc_test/build/usb_msc_test.elf<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">" (hcd_init|hcd_configure|pio_usb_host_irq_handler)</span>$<span class="s2">"</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="c1"># Build documentation site</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>uv<span class="w"> </span>run<span class="w"> </span>zensical<span class="w"> </span>build<span class="w"> </span>--clean
+</span></code></pre></div>
+<h2 id="expected-baseline-numbers-dec-24-2026-build">Expected Baseline Numbers (Dec 24, 2026 Build)<a class="headerlink" href="#expected-baseline-numbers-dec-24-2026-build" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>   text    data     bss     dec     hex filename
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  61024       0   11032   72056   11978 usb_msc_test.elf
+</span></code></pre></div>
+<ul>
+<li><code>usb_msc_test.uf2</code>: <code>112 KB</code></li>
+<li><code>hcd_rp2040.c.o</code> symbol count: <code>0</code></li>
+<li><code>pio_usb_host_irq_handler</code>: <code>T</code> symbol placed in SRAM (<code>0x20000184</code>)</li>
+</ul>
+<h2 id="recommended-next-actions-for-agents">Recommended Next Actions for Agents<a class="headerlink" href="#recommended-next-actions-for-agents" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Wait for user bench-test feedback on <code>usb_msc_test.uf2</code> (expected <code>GP16</code> sequence: blue blink → amber solid → green blink; <code>hello.txt</code> readable on desktop with clean filesystem).</li>
+<li>If bench test fails (red fast blink or stuck blue blink), inspect USB-A drive power draw, <code>GP12</code>/<code>GP13</code> polarity (<code>PIO_USB_PINOUT_DPDM</code>), FatFS <code>FF_CODE_PAGE</code> (consider <code>437</code>), and optional UART debug logging (temporarily redirecting away from GPS <code>GP0</code>/<code>GP1</code> or disconnecting GPS).</li>
+<li>Once <code>hello.txt</code> passes, implement modular firmware under <code>usb_msc_test</code> (or a dedicated <code>logger/</code> target) following the <a href="../roadmap/">Roadmap</a> and <a href="../testing/qualification-plan/">Qualification Plan</a>:</li>
+<li>Reconcile <code>GP4–GP8</code> buttons, <code>GP9/GP10/GP26–GP28</code> LEDs, and <code>GP29</code> piezo buzzer.</li>
+<li>Add <code>UART0</code> NMEA parser (<code>RMC</code>/<code>GGA</code>, <code>9600</code> baud) on <code>GP0</code>/<code>GP1</code>.</li>
+<li>Add <code>I2C1</code> UPS telemetry on <code>GP2</code>/<code>GP3</code>.</li>
+<li>Implement bounded RAM ring buffer + <code>f_sync()</code> CSV logger (<code>utc_date,utc_time,latitude,longitude,fix_status,sentences,uptime_ms</code>).</li>
+<li>Switch <code>FF_CODE_PAGE</code> from <code>932</code> to <code>437</code> and drive <code>get_fattime()</code> from GPS UTC when fix is valid.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="./.." class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="./llms.txt" class="md-footer__link md-footer__link--next" aria-label="Next: Compact Context (llms.txt)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Compact Context (llms.txt)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+    
+  </body>
+</html>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url>
+        <loc>https://www.example.com/</loc>
+      </url>
+      <url>
+        <loc>https://www.example.com/agents/</loc>
+      </url>
+      <url>
+        <loc>https://www.example.com/firmware/architecture/</loc>
+      </url>
+      <url>
+        <loc>https://www.example.com/firmware/build-and-flash/</loc>
+      </url>
+      <url>
+        <loc>https://www.example.com/firmware/usb-msc-fixes/</loc>
+      </url>
+      <url>
+        <loc>https://www.example.com/hardware/architecture/</loc>
+      </url>
+      <url>
+        <loc>https://www.example.com/hardware/carrier-pcb/</loc>
+      </url>
+      <url>
+        <loc>https://www.example.com/hardware/pinout/</loc>
+      </url>
+      <url>
+        <loc>https://www.example.com/markdown/</loc>
+      </url>
+      <url>
+        <loc>https://www.example.com/roadmap/</loc>
+      </url>
+      <url>
+        <loc>https://www.example.com/testing/qualification-plan/</loc>
+      </url>
+</urlset>

@@ -1,0 +1,59 @@
+---
+icon: lucide/clipboard-check
+---
+
+# Qualification & Test Plan
+
+## Target CSV Log Schema
+
+Each visitor button press appends one CSV row to the FAT32 USB-A flash drive:
+
+```text
+utc_date,utc_time,latitude,longitude,fix_status,sentences,uptime_ms
+```
+
+| Column | Description |
+| :--- | :--- |
+| `utc_date` | UTC date from GPS NMEA `RMC` (empty or sentinel if no fix yet). |
+| `utc_time` | UTC time from GPS NMEA `RMC`/`GGA`. |
+| `latitude` | Parsed latitude (decimal degrees). |
+| `longitude` | Parsed longitude (decimal degrees). |
+| `fix_status` | GPS fix validity indicator (e.g., `A`/`V` or fix quality). |
+| `sentences` | Cumulative NMEA sentences parsed (proves GPS link liveness even indoors). |
+| `uptime_ms` | Monotonic milliseconds since boot. |
+
+## Phase 1: `hello.txt` MSC Bench Test (Immediate Next Gate)
+
+Using `usb_msc_test/build/usb_msc_test.uf2`:
+
+- [ ] Flash `usb_msc_test.uf2` via ChromeOS Files drag-and-drop to `RP2350`.
+- [ ] Insert a FAT32-formatted USB-A flash drive into the RP2350-USB-A port (`GP12`/`GP13`).
+- [ ] Power-cycle (cold boot) and observe `GP16` WS2812:
+  - [ ] Starts with **blue blink** (`500 ms`)
+  - [ ] Transitions briefly to **amber solid** while writing
+  - [ ] Settles on **green blink** (`500 ms`)
+- [ ] Power off via door/VSYS switch, remove the flash drive, and mount it on a desktop computer.
+- [ ] Verify:
+  - [ ] No filesystem dirty bit / repair warning on desktop mount.
+  - [ ] `hello.txt` exists and contains `hello world from RP2350-USB-A`.
+- [ ] Repeat once with the drive **already plugged in at cold boot**, and once **hot-plugged after boot**.
+
+## Phase 2: 4-Step Thumb-Drive Qualification Plan
+
+Run this qualification matrix against the exact flash-drive brand/model chosen for the three field enclosures:
+
+| Step | Test Case | Pass Criteria |
+| :---: | :--- | :--- |
+| **1** | **Cold Boot Enumeration** | Drive enumerates reliably across repeated power-on cycles (including through `Pico-UPS-B` + door interlock switch). |
+| **2** | **50–100 `f_sync()` CSV Appends** | All 50–100 rows are present, well-formed, in order, with zero dropped or corrupted lines and clean desktop mount afterward. |
+| **3** | **Power-Pull Swaps** | Pulling power / opening the door interlock between writes (and swapping drives) leaves existing CSV data intact and cleanly resumes logging on the replacement drive. |
+| **4** | **Bounded RAM Ring-Buffer Drain** | Button presses recorded while the USB drive is absent, busy, or unmounted queue in a bounded RAM ring buffer and flush in order once a drive mounts. |
+
+## Troubleshooting Quick Reference
+
+| Observation | Likely Cause | Check |
+| :--- | :--- | :--- |
+| **Stuck blue blink** | Drive not enumerating | Confirm FAT32 format & 512-byte sectors, verify 5 V USB-A VBUS under load, test a lower-current/older USB 2.0 flash drive, verify `GP12`/`GP13` (`PIO_USB_PINOUT_DPDM`). |
+| **Red fast blink (`150 ms`)** | `tuh_init(1)` or FatFS failure | Confirm exFAT/NTFS wasn't used (FatFS is configured with `FF_FS_EXFAT=0`), check MBR/FAT32 partition, temporarily enable UART debug on a non-GPS pin to inspect the `FRESULT` code. |
+| **Stuck amber solid** | Block I/O hanging | Should automatically break out after `5000 ms` (`MSC_IO_TIMEOUT_MS`); if not, check power brownout on `VSYS_MCU`. |
+| **No LED activity** | Clock/power/flash issue | Confirm `RP2350` boots the new `.uf2` (not still in bootloader) and `VSYS_MCU` is present with the door interlock closed. |

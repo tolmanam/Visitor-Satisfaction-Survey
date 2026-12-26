@@ -1,0 +1,3 @@
+[submodule "usb_msc_test/usb_msc_test/third_party/Pico-PIO-USB"]
+	path = usb_msc_test/usb_msc_test/third_party/Pico-PIO-USB
+	url = https://github.com/sekigon-gonnoc/Pico-PIO-USB.git

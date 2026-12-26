@@ -1,0 +1,93 @@
+---
+icon: lucide/bot
+---
+
+# AI Agent Guide & Operating Context
+
+This page is written specifically for AI coding/hardware agents working in `/home/amtolma/sandbox/nature-center`. It separates **verified workspace state** from **planned work** and highlights non-obvious traps that cost hours if rediscovered from scratch.
+
+!!! warning "Handoff vs. Current Workspace State"
+    The original handoff summary described the USB-A Host linker mismatch as an active blocker. **That blocker is already resolved in the workspace.** `usb_msc_test/build/usb_msc_test.uf2` (`112 KB`) builds cleanly (`83/83` targets, zero warnings). The next unverified gate is **physical bench testing** on hardware.
+
+## Verified Environment & Constraints
+
+| Fact | Value / Rule |
+| :--- | :--- |
+| **Workspace Root** | `/home/amtolma/sandbox/nature-center` |
+| **Active Firmware Project** | `/home/amtolma/sandbox/nature-center/usb_msc_test` |
+| **Docs Site** | Zensical (`zensical.toml`, `docs/`, `uv` venv at `.venv`) |
+| **Dev Host** | ChromeOS Crostini Linux container |
+| **Build Tools** | CMake `3.25.1`, Ninja `1.11.1`, `arm-none-eabi-gcc` `12.2.1` |
+| **Pico SDK** | `PICO_SDK_PATH=/home/amtolma/opt/pico/pico-sdk` (TinyUSB `0.18.0`) |
+| **Target Platform / Board** | `PICO_PLATFORM=rp2350-arm-s`, `PICO_BOARD=pico2` |
+| **Vendored Libraries** | `usb_msc_test/third_party/Pico-PIO-USB`, `usb_msc_test/third_party/fatfs` |
+| **Flashing Constraint** | Direct `/dev/sda1` mount fails in Crostini (`permission denied`). CMake-built `picotool` v2.3.1 has `PICOTOOL_NO_LIBUSB`. **Always flash via `.uf2` drag-and-drop in ChromeOS Files to the `RP2350` drive.** |
+| **Sandbox Constraint** | Sandboxed shell commands may not have `/home/amtolma/opt/pico/pico-sdk` mounted. Re-run only the `cmake --build` invocation with elevated permissions if it reports `pico-sdk not found`. |
+
+## Non-Negotiable Hardware & Firmware Invariants
+
+Violating any of these will cause silent failure, hardware damage, or broken builds:
+
+1. **TinyUSB `0.18.0` MCU Macro:** Never set `CFG_TUSB_MCU` to `OPT_MCU_RP2350` in `tusb_config.h` — that macro does not exist in TinyUSB `0.18.0`. Use `OPT_MCU_RP2040` (the Pico SDK already passes `-DCFG_TUSB_MCU=OPT_MCU_RP2040`).
+2. **PIO-USB Root Hub Port is `1`, NOT `0`:** TinyUSB's `hcd_pio_usb.c` hardcodes `#define RHPORT_OFFSET 1`. Passing `0` to `tuh_configure()` / `tuh_init()` underflows `uint8_t` (`0 - 1 = 255`) and corrupts memory. Always use:
+   - `#define CFG_TUSB_RHPORT1_MODE (OPT_MODE_HOST | OPT_MODE_FULL_SPEED)` in `tusb_config.h`
+   - `#define BOARD_TUH_RHPORT 1` in `main.c`
+3. **`clk_sys` Must Be a Multiple of 12 MHz:** RP2350 boots at `150 MHz`, which cannot cleanly divide to PIO-USB's `48 MHz`/`96 MHz` rates. Always call `set_sys_clock_khz(120000, true);` **before** `ws2812_init()` and `tuh_init()`.
+4. **PIO Block Separation:** `pio0` (SM `0, 1, 2` + DMA ch `0`) is reserved for `Pico-PIO-USB` (`GP12`/`GP13`). Keep the onboard WS2812 RGB LED (`GP16`) on `pio1` (SM `0`).
+5. **Host-Only Mode Disables `pico_stdio_usb`:** Keep `pico_enable_stdio_usb(usb_msc_test 0)` unless you explicitly implement dual-role USB (linking `tinyusb_device` on rhport `0` alongside `tinyusb_host` on rhport `1`). Keep `pico_enable_stdio_uart(usb_msc_test 0)` so debug `printf()` does not transmit garbage into GPS `UART0` (`GP0`/`GP1`).
+6. **Hardware Stacking & Power:** Waveshare RP2350-USB-A does **not** directly stack on Pico HATs. Only `Pico-UPS-B` and `Pico-GPS-L76K` stack on `U2` (40-pin Pico header). Do **not** modify `R13` on `Pico-UPS-B`. Keep the door interlock switch (`COM` → `NO`) on the `VSYS` rail between `Pico-UPS-B` (`VSYS_UPS`) and `RP2350-USB-A` (`VSYS_MCU`).
+7. **Pin Reconciliation (`GP26–GP29`):** Target carrier PCB mapping is authoritative: `GP26–GP28` = `LED3–LED5`, `GP29` = passive piezo buzzer. The archived Arduino-Pico smoke test swapped `GP26` (buzzer) and `GP27` (external LED) — **do not copy smoke-test pin constants blindly.**
+8. **KiCad Script Docstring vs. Code:** In `generate_kicad_project.py`, the docstring mentions `100 mm × 80 mm`, but `make_pcb()` generates a **`105 mm × 80 mm`** outline (`Edge.Cuts` from `(50, 40)` to `(155, 120)`). Treat `105 × 80 mm` as the generated truth.
+
+## Key Files to Inspect First
+
+> **Keeping docs in sync:** After any firmware, hardware, pinout, PCB script, or config change, load and follow the project skill **`syncing-docs`** (`.agents/skills/syncing-docs/SKILL.md`) before reporting completion.
+
+| File | Purpose |
+| :--- | :--- |
+| [usb_msc_test/CMakeLists.txt](../../usb_msc_test/CMakeLists.txt) | Links `pico_pio_usb`, `tinyusb_host`, FatFS, and `hcd_pio_usb.c`; defines `PIO_USB_DP_PIN_DEFAULT=12` and `PIO_USB_USE_TINYUSB`; disables USB/UART stdio. |
+| [usb_msc_test/tusb_config.h](../../usb_msc_test/tusb_config.h) | TinyUSB host-only config (`CFG_TUH_RPI_PIO_USB=1`, `CFG_TUSB_RHPORT1_MODE`, `CFG_TUH_MSC=1`, `CFG_TUH_HUB=1`). |
+| [usb_msc_test/main.c](../../usb_msc_test/main.c) | `120 MHz` clock init, `pio1` WS2812 status LED (`GP16`), `tuh_configure`/`tuh_init` on port `1`, `hello.txt` writer with retry & full return-code checks. |
+| [usb_msc_test/diskio.c](../../usb_msc_test/diskio.c) | FatFS disk driver over `tuh_msc_read10`/`tuh_msc_write10` with `5000 ms` timeout and disconnect guard. |
+| [usb_msc_test/third_party/fatfs/source/ffconf.h](../../usb_msc_test/third_party/fatfs/source/ffconf.h) | FatFS config (`FF_CODE_PAGE=932`, `FF_USE_LFN=0`, `FF_MIN_SS=FF_MAX_SS=512`, `FF_FS_READONLY=0`, `FF_FS_NORTC=0`). |
+| [zensical.toml](../../zensical.toml) | Documentation site configuration, navigation, and Markdown extensions. |
+
+## Standard Build & Verification Commands
+
+```bash
+# Rebuild firmware (incremental)
+cmake --build /home/amtolma/sandbox/nature-center/usb_msc_test/build
+
+# Verify firmware size and UF2 output
+arm-none-eabi-size /home/amtolma/sandbox/nature-center/usb_msc_test/build/usb_msc_test.elf
+ls -lh /home/amtolma/sandbox/nature-center/usb_msc_test/build/usb_msc_test.uf2
+
+# Verify PIO-USB HCD is linked and native RP2040 HCD is compiled out
+arm-none-eabi-nm /home/amtolma/sandbox/nature-center/usb_msc_test/build/CMakeFiles/usb_msc_test.dir/home/amtolma/opt/pico/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040/hcd_rp2040.c.o | wc -l
+arm-none-eabi-nm /home/amtolma/sandbox/nature-center/usb_msc_test/build/usb_msc_test.elf | grep -E " (hcd_init|hcd_configure|pio_usb_host_irq_handler)$"
+
+# Build documentation site
+uv run zensical build --clean
+```
+
+## Expected Baseline Numbers (Dec 24, 2026 Build)
+
+```text
+   text    data     bss     dec     hex filename
+  61024       0   11032   72056   11978 usb_msc_test.elf
+```
+
+- `usb_msc_test.uf2`: `112 KB`
+- `hcd_rp2040.c.o` symbol count: `0`
+- `pio_usb_host_irq_handler`: `T` symbol placed in SRAM (`0x20000184`)
+
+## Recommended Next Actions for Agents
+
+1. Wait for user bench-test feedback on `usb_msc_test.uf2` (expected `GP16` sequence: blue blink → amber solid → green blink; `hello.txt` readable on desktop with clean filesystem).
+2. If bench test fails (red fast blink or stuck blue blink), inspect USB-A drive power draw, `GP12`/`GP13` polarity (`PIO_USB_PINOUT_DPDM`), FatFS `FF_CODE_PAGE` (consider `437`), and optional UART debug logging (temporarily redirecting away from GPS `GP0`/`GP1` or disconnecting GPS).
+3. Once `hello.txt` passes, implement modular firmware under `usb_msc_test` (or a dedicated `logger/` target) following the [Roadmap](../roadmap.md) and [Qualification Plan](../testing/qualification-plan.md):
+   - Reconcile `GP4–GP8` buttons, `GP9/GP10/GP26–GP28` LEDs, and `GP29` piezo buzzer.
+   - Add `UART0` NMEA parser (`RMC`/`GGA`, `9600` baud) on `GP0`/`GP1`.
+   - Add `I2C1` UPS telemetry on `GP2`/`GP3`.
+   - Implement bounded RAM ring buffer + `f_sync()` CSV logger (`utc_date,utc_time,latitude,longitude,fix_status,sentences,uptime_ms`).
+   - Switch `FF_CODE_PAGE` from `932` to `437` and drive `get_fattime()` from GPS UTC when fix is valid.
