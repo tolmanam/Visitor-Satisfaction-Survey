@@ -17,7 +17,7 @@ Check every row that matches files or design decisions you touched:
 
 | What Changed | Files to Inspect & Update |
 | :--- | :--- |
-| **Pin assignments / peripherals** (`GP*`, `UART0`, `I2C1`, `PIO0`/`PIO1`, `DMA`, `PWM`) | `docs/hardware/pinout.md`, `docs/assets/rp2350-usb-a-pinout.svg`, `docs/index.md` (Mermaid), `docs/hardware/carrier-pcb.md` (netlist + embedded script), `docs/assets/carrier-pcb-layout.svg`, `docs/agents/llms.txt` |
+| **Pin assignments / peripherals** (`GP*`, `UART0`, `I2C1`, `PIO0`/`PIO1`, `DMA`, `PWM`) | `docs/hardware/pinout.md`, `docs/assets/RP2350-USB-A-wiring-diagram.svg`, `docs/index.md` (Mermaid), `docs/hardware/carrier-pcb.md` (netlist + embedded script), `docs/assets/carrier-pcb-layout.svg`, `docs/agents/llms.txt` |
 | **Carrier PCB / power / connectors / BOM** (embedded `generate_kicad_project.py` in `docs/hardware/carrier-pcb.md`, or standalone copy if extracted; `J1–J5`, `U1–U2`, `H1–H4`, interlock, dimensions) | `docs/hardware/architecture.md`, `docs/hardware/carrier-pcb.md`, `docs/assets/carrier-pcb-layout.svg`, `docs/index.md` (Mermaid), `docs/agents/index.md`, `docs/agents/llms.txt`, `docs/roadmap.md` |
 | **Firmware behavior / state machine / LED codes / retries** (`usb_msc_test/main.c`, `diskio.c`) | `docs/firmware/architecture.md` (Mermaid state diagram + LED table), `docs/testing/qualification-plan.md`, `docs/agents/index.md`, `docs/agents/llms.txt`, `docs/roadmap.md`; **if `.elf`/`.uf2` was rebuilt, also apply the Build outputs row** |
 | **TinyUSB / FatFS / CMake / SDK config** (`CMakeLists.txt`, `tusb_config.h`, `ffconf.h`) | `docs/firmware/architecture.md`, `docs/firmware/usb-msc-fixes.md` (if HCD/clock/stdio changes), `docs/agents/index.md`, `docs/agents/llms.txt`, `docs/roadmap.md`; **if `.elf`/`.uf2` was rebuilt, also apply the Build outputs row** |
@@ -52,7 +52,7 @@ Check every row that matches files or design decisions you touched:
 | "The user seems in a hurry; I'll skip docs." | Drifted hardware/firmware docs waste far more time on the next session or PCB spin than a targeted 30-second sync. |
 | "I updated the main markdown page; `llms.txt` can wait." | AI agents often load `docs/agents/llms.txt` instead of the full site. Out-of-sync `llms.txt` silently poisons future agent runs. |
 | "I edited docs, skipping `zensical build --clean` is fine." | `.github/workflows/docs.yml` runs `zensical build --clean`; run it locally to catch broken syntax/nav before push. |
-| "The SVG diagram is close enough." | Wrong pin labels, pin counts, or dimensions on `rp2350-usb-a-pinout.svg` or `carrier-pcb-layout.svg` cause wiring mistakes. |
+| "The SVG diagram is close enough." | Wrong pin labels, pin counts, or dimensions on `RP2350-USB-A-wiring-diagram.svg` or `carrier-pcb-layout.svg` cause wiring mistakes. |
 
 ## Red Flags — STOP and Sync First
 

@@ -6,7 +6,7 @@ icon: lucide/cable
 
 This is the authoritative GPIO mapping for the **carrier PCB and production firmware**.
 
-![Waveshare RP2350-USB-A Pin Mapping](../assets/rp2350-usb-a-pinout.svg)
+![Waveshare RP2350-USB-A Pin Mapping](../assets/RP2350-USB-A-wiring-diagram.svg)
 
 ## Authoritative Pin Map
 
