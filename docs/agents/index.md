@@ -9,6 +9,14 @@ This page is written specifically for AI coding/hardware agents working in `/hom
 !!! warning "Handoff vs. Current Workspace State"
     The original handoff summary described the USB-A Host linker mismatch as an active blocker. **That blocker is already resolved in the workspace.** `usb_msc_test/build/usb_msc_test.uf2` (`112 KB`) builds cleanly (`83/83` targets, zero warnings). The next unverified gate is **physical bench testing** on hardware.
 
+## Project Rationale & Non-Goals
+
+- **Problem:** Built in-house for a nature center manager to collect visitor feedback across three sites without the recurring fees of commercial products.
+- **Intentionally offline (no Wi-Fi/BLE/ESP32):** Do **not** propose migrating to ESP32, adding Wi-Fi/Bluetooth, or relying on cloud services. Staff are not IT specialists, and managed county networks make connected devices hard to deploy and maintain long-term.
+- **Minimum viable data:** A plain CSV file with votes and timestamps is all that is required — no dashboards, apps, or servers.
+- **Zero-config site ID via GPS:** GPS sets accurate UTC time and provides rough location so identical units deployed across the three sites can be distinguished without user configuration.
+- **Staff-friendly export:** Retrieving the CSV via a FAT32 USB thumb drive is an intentional UX choice for non-technical staff; do **not** replace it with network sync, SD-only internal access, or CLI extraction.
+
 ## Verified Environment & Constraints
 
 | Fact | Value / Rule |

@@ -2,6 +2,10 @@
 
 Hardware, firmware, carrier PCB, and testing documentation for three wall-mountable, battery-backed **Visitor Satisfaction Survey** units built with the Waveshare RP2350-USB-A.
 
+## Why This Exists
+
+A nature center manager needed a simple way to collect visitor feedback across three sites without paying costly recurring fees for commercial hardware. We skipped connected platforms like ESP32 (Wi-Fi/Bluetooth) because managed county networks and non-IT staffing make networked devices brittle over time. Instead, each unit runs completely offline, uses GPS for accurate timestamps and zero-configuration site identification across the three locations, and logs a plain CSV to a removable USB thumb drive that staff can pull easily. See [Background & Design Rationale](docs/index.md#background-design-rationale) for details.
+
 ## Documentation
 
 Read the full documentation on GitHub Pages:

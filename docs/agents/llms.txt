@@ -2,6 +2,13 @@
 
 > Three wall-mountable, battery-backed Visitor Satisfaction Survey enclosures using Waveshare RP2350-USB-A, logging CSV rows to a FAT32 USB-A flash drive.
 
+## Why / Non-Goals
+- DIY alternative to commercial visitor-feedback kiosks with costly recurring fees (3 nature center sites).
+- Intentionally offline: ESP32/Wi-Fi/BLE rejected (non-IT staff; difficult to add devices to county networks).
+- Bare minimum output: plain CSV of votes + timestamps (no cloud/app/server).
+- GPS provides accurate UTC time and rough location to distinguish the 3 sites with zero user configuration.
+- USB thumb drive is the intended CSV export method for staff simplicity.
+
 ## Current Status (Verified Dec 26, 2026)
 - Firmware `usb_msc_test/build/usb_msc_test.uf2` (112 KB, text=61024, bss=11032) BUILDS AND LINKS CLEANLY (83/83 targets, 0 warnings).
 - The TinyUSB hcd_* linker mismatch from the initial handoff is RESOLVED.

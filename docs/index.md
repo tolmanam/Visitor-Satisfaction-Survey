@@ -10,6 +10,17 @@ Three wall-mountable, battery-backed **Visitor Satisfaction Survey** enclosures 
 utc_date,utc_time,latitude,longitude,fix_status,sentences,uptime_ms
 ```
 
+## Background & Design Rationale
+
+A nature center manager wanted to gather feedback from visitors across **three sites**. Commercial feedback kiosks were ruled out because every option carried costly recurring subscription fees, so we decided to build a self-contained solution in-house.
+
+Key design choices and trade-offs:
+
+- **No Wi-Fi or Bluetooth (ESP32 rejected):** We considered an ESP32-based design, but wireless connectivity would add unnecessary complexity and reduce long-term reliability. Nature center staff are not IT specialists, and adding third-party devices to managed county networks is difficult.
+- **Plain CSV as the minimum viable output:** All the manager actually needs is a basic CSV file recording votes and timestamps — no cloud dashboard, app, or backend server.
+- **GPS for time and zero-config site ID:** Rather than maintaining a manual clock or per-unit configuration, GPS supplies accurate UTC time and rough coordinates so the manager can deploy multiple identical units (three sites) and tell which site a file came from automatically.
+- **USB thumb drive for data retrieval:** Swapping or reading a standard USB flash drive is the lowest-friction workflow for non-technical staff to export the CSV.
+
 ## Project Status
 
 | Subsystem | Status | Notes |
