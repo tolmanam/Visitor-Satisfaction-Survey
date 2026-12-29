@@ -39,12 +39,12 @@ Key design choices and trade-offs:
 ```mermaid
 flowchart LR
     PWR["UL-Listed 5V\n2.5A / 3A USB-C"] --> USBC["Adafruit USB-C\nBreakout (PID 4090)\n5.1kΩ CC"]
-    USBC -->|VBUS / GND| UPS["Pico-UPS-B\n(3.7V Li-Po, R13 intact)"]
+    USBC -->|VBUS / GND| UPS["Pico-UPS-B\n(3.7V Li-Po, INA219 0x40)"]
     UPS -->|VSYS_UPS| DOOR["Door Interlock\nSPDT Roller Lever\n(COM → NO)"]
     DOOR -->|VSYS_MCU| MCU["Waveshare\nRP2350-USB-A"]
 
-    GPS["Pico-GPS-L76K\n(40-pin stack)"] <-->|"UART0 (9600)\nGP0 / GP1"| MCU
-    UPS <-->|"I2C1 Telemetry\nGP2 / GP3"| MCU
+    GPS["Pico-GPS-L76X\n(40-pin stack)"] <-->|"UART0 (9600)\nGP0 / GP1"| MCU
+    UPS <-->|"I2C1 Telemetry\nGP2/GP3 → U2.9/U2.10 (+3V3 U2.36)"| MCU
 
     BTNS["5× Arcade Buttons\n(Active-LOW)"] -->|"GP4–GP8\nJST-XH J3"| MCU
     MCU -->|"GP9, GP10, GP26–28\nJST-XH J4"| LEDS["5× Button LEDs\n(3.3V glow)"]

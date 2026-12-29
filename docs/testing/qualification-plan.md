@@ -24,7 +24,7 @@ utc_date,utc_time,latitude,longitude,fix_status,sentences,uptime_ms
 
 ## Phase 1: `hello.txt` MSC Bench Test (Immediate Next Gate)
 
-Using `usb_msc_test/build/usb_msc_test.uf2`:
+Using `source/usb_msc_test/build/usb_msc_test.uf2`:
 
 - [ ] Flash `usb_msc_test.uf2` via ChromeOS Files drag-and-drop to `RP2350`.
 - [ ] Insert a FAT32-formatted USB-A flash drive into the RP2350-USB-A port (`GP12`/`GP13`).
@@ -46,8 +46,8 @@ Run this qualification matrix against the exact flash-drive brand/model chosen f
 | :---: | :--- | :--- |
 | **1** | **Cold Boot Enumeration** | Drive enumerates reliably across repeated power-on cycles (including through `Pico-UPS-B` + door interlock switch). |
 | **2** | **50–100 `f_sync()` CSV Appends** | All 50–100 rows are present, well-formed, in order, with zero dropped or corrupted lines and clean desktop mount afterward. |
-| **3** | **Power-Pull Swaps** | Pulling power / opening the door interlock between writes (and swapping drives) leaves existing CSV data intact and cleanly resumes logging on the replacement drive. |
-| **4** | **Bounded RAM Ring-Buffer Drain** | Button presses recorded while the USB drive is absent, busy, or unmounted queue in a bounded RAM ring buffer and flush in order once a drive mounts. |
+| **3** | **Power-Pull Swaps** | Pulling power / opening the door interlock between writes (and swapping drives) leaves existing CSV data intact and cleanly resumes logging on the replacement drive. *(Note: in normal field use, opening the enclosure door cuts `VSYS_MCU` and forces a cold boot — volunteers do **not** hot-swap drives while powered.)* |
+| **4** | **Bounded RAM Ring-Buffer Drain** | *Bench hot-unplug / busy-drive test only:* button presses recorded while the USB drive is absent, busy, or unmounted (with `VSYS_MCU` still powered) queue in a bounded RAM ring buffer and flush in order once a drive mounts. *(Does not persist across a door-open `VSYS_MCU` power cut.)* |
 
 ## Troubleshooting Quick Reference
 

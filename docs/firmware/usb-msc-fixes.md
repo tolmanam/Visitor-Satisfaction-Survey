@@ -4,7 +4,7 @@ icon: lucide/bug
 
 # RP2350 PIO-USB Host Linker & Runtime Fixes
 
-This page documents the root causes behind the initial TinyUSB USB-A host linker mismatch on `rp2350-arm-s` and how they were resolved in `usb_msc_test` on Dec 24, 2026.
+This page documents the root causes behind the initial TinyUSB USB-A host linker mismatch on `rp2350-arm-s` and how they were resolved in [`source/usb_msc_test`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/tree/main/source/usb_msc_test) on Dec 24, 2026.
 
 ## Summary of Issues Resolved
 

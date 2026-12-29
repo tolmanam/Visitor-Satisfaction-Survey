@@ -11,15 +11,20 @@ Each of the **three wall-mountable Visitor Satisfaction Survey enclosures** hous
 ```mermaid
 flowchart LR
     MAINS["UL-Listed 5V\n2.5A / 3A USB-C\nPower Supply"] --> J1["J1: Adafruit USB-C\nBreakout (PID 4090)\n5.1kΩ CC pulldowns\nVBUS / GND only"]
-    J1 -->|"VBUS_IN (5V)\nU2 Pin 40"| UPS["Pico-UPS-B\n3.7V Li-Po\n(R13 untouched)"]
+    J1 -->|"VBUS_IN (5V)\nU2 Pin 40"| UPS["Pico-UPS-B\n3.7V Li-Po\n(INA219 0x40)"]
     UPS -->|"VSYS_UPS\nU2 Pin 39"| J2["J2: Leo Sales Ltd.\nSPDT Roller Lever\nDoor Interlock\n(COM → NO)"]
     J2 -->|"VSYS_MCU\nDoor closed = ON"| MCU["U1: Waveshare\nRP2350-USB-A\n(5V input)"]
-    UPS -.->|"Regulated stack\n40-pin header"| GPS["Pico-GPS-L76K"]
+    MCU -->|"+3V3 (U2 Pin 36)\nINA219 Vs"| UPS
+    UPS -.->|"VSYS → RT9193-33\n40-pin header"| GPS["Pico-GPS-L76X"]
     MCU -->|"5V USB-A VBUS\n(host port)"| FLASH["FAT32 USB-A\nFlash Drive"]
 ```
 
+!!! danger "No Backfeed Protection on `RP2350-USB-A` `VSYS`"
+    Per `docs/assets/RP2350-USB-A-Schematic.pdf`, the onboard **USB-C `VBUS`**, header **`5V` (`VSYS`)**, and **USB-A `VBUS`** are all tied **directly** together with **no Schottky diode**. **Never plug a laptop into the RP2350-USB-A's USB-C port while `VSYS_MCU` is powered** (open the enclosure door interlock or unplug `J2` first). Put a label with this warning inside each enclosure.
+
 !!! important "Safety & Battery Design Rules"
-    - **Do not modify `R13`** on the `Pico-UPS-B`. Keep default charging behavior intact.
+    - **`Pico-UPS-B` schematic details (from `docs/assets/Pico-UPS-B-Schematic.pdf`):** Uses `ETA6003` charger (`U1`, `R3=2 kΩ`, `R4=500 Ω`), `S8261` + `8205` Li-Po protection (`U2`/`M1`), and `INA219` telemetry (`A0=A1=GND` → **7-bit address `0x40`**, `0.01 Ω` shunt `R1`) on header pins **`U2.9`/`U2.10`** (`HAT GP6`/`GP7`). On the carrier PCB, these are cross-routed to **`U1` `GP2`/`GP3` (`I2C1`)** so `GP4–GP8` stay contiguous for buttons. *Note: earlier notes said "leave `R13` untouched on `Pico-UPS-B`," but `Pico-UPS-B-Schematic.pdf` has no `R13` (`R13` is the 1.5 kΩ USB-A `D+` pull-up on `RP2350-USB-A` and a 1 kΩ LED resistor on `Pico-GPS-L76X`).*
+    - **Power `U2.36` (`+3V3`):** `Pico-UPS-B`'s `INA219` `Vs` is fed from `U2.36` (`3V3`). Verify whether external `4.7 kΩ` I2C pull-ups to `+3V3` are populated on the physical `Pico-UPS-B` (none are shown on the schematic PDF).
     - **Only `VBUS` and `GND`** are wired from the Adafruit USB-C Breakout (PID 4090) — its built-in 5.1 kΩ CC pulldowns negotiate 5 V from standard USB-C supplies. Leave `CC1`, `CC2`, `D+`, and `D-` unconnected on `J1`.
     - **Door interlock cuts `VSYS_MCU`, not `VBUS_IN`:** When the enclosure door opens, the SPDT roller lever switch (`COM` → `NO`) disconnects power from the RP2350-USB-A cleanly, preventing accidental shorts or live unplugging during flash-drive swaps.
 
@@ -53,9 +58,9 @@ flowchart TB
 
 | Ref / Category | Part Description | Qty / Unit | Key Electrical / Mechanical Notes |
 | :--- | :--- | :---: | :--- |
-| **Compute (`U1`)** | Waveshare RP2350-USB-A | 1 | `2×09` header, onboard USB-A (`GP12`/`GP13`) + WS2812 (`GP16`). Does **not** stack on Pico HATs. |
-| **UPS HAT (`U2`)** | Waveshare Pico-UPS-B + 3.7 V Li-Po | 1 | Bottom of 40-pin stack; `I2C1` telemetry on `GP2`/`GP3`; leave `R13` untouched. |
-| **GPS HAT (`U2`)** | Waveshare Pico-GPS-L76K | 1 | Stacked above Pico-UPS-B; `UART0` at `9600` baud on `GP0`/`GP1`. |
+| **Compute (`U1`)** | Waveshare RP2350-USB-A | 1 | `17.50 × 33.00 mm`, `2×09` header (`15.24 mm` row), onboard USB-C (top) + USB-A (`GP12`/`GP13`, bottom) + WS2812B-0807 (`GP16`). Does **not** stack on Pico HATs. |
+| **UPS HAT (`U2`)** | Waveshare Pico-UPS-B + 3.7 V Li-Po | 1 | Bottom of 40-pin stack; `INA219` (`0x40`, `0.01 Ω` shunt) on `U2.9`/`U2.10` (`HAT GP6`/`GP7`) cross-routed to `U1` `GP2`/`GP3` (`I2C1`), powered by `U2.36` (`+3V3`). |
+| **GPS HAT (`U2`)** | Waveshare Pico-GPS-L76X (`L76K`/`L76B`) | 1 | `21.00 × 55.95 mm`, stacked above Pico-UPS-B; `UART0` (`9600` baud) on `GP0`→`RXD1` / `GP1`←`TXD1` (via `H1`/`H2` default jumpers); local `RT9193-33` LDO from `VSYS` (`R7=NC`); `BAT1` backup cell keeps ephemeris/RTC warm. |
 | **Power Supply** | UL-listed 5 V 2.5 A / 3 A USB-C wall adapter | 1 | Feeds enclosure through USB-C breakout. |
 | **Power Entry (`J1`)** | Adafruit USB-C Breakout (PID 4090) | 1 | 5.1 kΩ CC pulldowns; wire `VBUS` and `GND` only. |
 | **Door Interlock (`J2`)** | Leo Sales Ltd. SPDT roller lever switch (Micro Center) | 1 | `COM` → `NO` wired in series on `VSYS` rail (`VSYS_UPS` → `VSYS_MCU`). |

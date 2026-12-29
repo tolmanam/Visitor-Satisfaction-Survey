@@ -13,26 +13,30 @@ icon: lucide/terminal
 | **Ninja** | `1.11.1` |
 | **Compiler** | `arm-none-eabi-gcc` `12.2.1` |
 | **Pico SDK** | `PICO_SDK_PATH=/home/amtolma/opt/pico/pico-sdk` (TinyUSB `0.18.0`) |
-| **Project Directory** | `/home/amtolma/sandbox/nature-center/usb_msc_test` |
-| **Build Directory** | `/home/amtolma/sandbox/nature-center/usb_msc_test/build` |
+| **Project Directory** | `/home/amtolma/sandbox/nature-center/source/usb_msc_test` |
+| **Build Directory** | `/home/amtolma/sandbox/nature-center/source/usb_msc_test/build` |
 
 ## Building the Firmware
 
 Run an incremental build from anywhere:
 
 ```bash
-cmake --build /home/amtolma/sandbox/nature-center/usb_msc_test/build
+cmake --build /home/amtolma/sandbox/nature-center/source/usb_msc_test/build
 ```
 
-For a clean reconfigure (only needed if `PICO_SDK_PATH` or toolchain changes):
+!!! note "One-time reconfigure after moving under `source/`"
+    Because CMake caches absolute paths in `CMakeCache.txt`, delete the old `build/` directory once and run the clean configure command below before rebuilding `source/usb_msc_test`.
+
+For a clean reconfigure (needed after moving the folder or if `PICO_SDK_PATH` / toolchain changes):
 
 ```bash
-cmake -S /home/amtolma/sandbox/nature-center/usb_msc_test \
-      -B /home/amtolma/sandbox/nature-center/usb_msc_test/build \
+rm -rf /home/amtolma/sandbox/nature-center/source/usb_msc_test/build
+cmake -S /home/amtolma/sandbox/nature-center/source/usb_msc_test \
+      -B /home/amtolma/sandbox/nature-center/source/usb_msc_test/build \
       -G Ninja \
       -DPICO_BOARD=pico2 \
       -DPICO_PLATFORM=rp2350-arm-s
-cmake --build /home/amtolma/sandbox/nature-center/usb_msc_test/build
+cmake --build /home/amtolma/sandbox/nature-center/source/usb_msc_test/build
 ```
 
 ### Expected Output & Quick Verification
@@ -45,18 +49,18 @@ Last verified build (Dec 24, 2026):
 ```
 
 ```bash
-arm-none-eabi-size /home/amtolma/sandbox/nature-center/usb_msc_test/build/usb_msc_test.elf
-ls -lh /home/amtolma/sandbox/nature-center/usb_msc_test/build/usb_msc_test.uf2
+arm-none-eabi-size /home/amtolma/sandbox/nature-center/source/usb_msc_test/build/usb_msc_test.elf
+ls -lh /home/amtolma/sandbox/nature-center/source/usb_msc_test/build/usb_msc_test.uf2
 ```
 
 To confirm TinyUSB linked the PIO-USB host controller (and **not** the native RP2040/RP2350 HCD):
 
 ```bash
 # Should print 0 (hcd_rp2040.c compiled out cleanly)
-arm-none-eabi-nm /home/amtolma/sandbox/nature-center/usb_msc_test/build/CMakeFiles/usb_msc_test.dir/home/amtolma/opt/pico/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040/hcd_rp2040.c.o | wc -l
+arm-none-eabi-nm /home/amtolma/sandbox/nature-center/source/usb_msc_test/build/CMakeFiles/usb_msc_test.dir/home/amtolma/opt/pico/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040/hcd_rp2040.c.o | wc -l
 
 # Should print strong 'T' symbols for hcd_configure, hcd_init, pio_usb_host_irq_handler
-arm-none-eabi-nm /home/amtolma/sandbox/nature-center/usb_msc_test/build/usb_msc_test.elf | grep -E " (hcd_init|hcd_configure|pio_usb_host_irq_handler)$"
+arm-none-eabi-nm /home/amtolma/sandbox/nature-center/source/usb_msc_test/build/usb_msc_test.elf | grep -E " (hcd_init|hcd_configure|pio_usb_host_irq_handler)$"
 ```
 
 ## Flashing on ChromeOS Crostini
@@ -68,7 +72,7 @@ arm-none-eabi-nm /home/amtolma/sandbox/nature-center/usb_msc_test/build/usb_msc_
 
 1. Hold **BOOTSEL** on the Waveshare RP2350-USB-A while plugging its USB-C port into the Chromebook (or double-tap reset if configured).
 2. Confirm the **`RP2350`** removable drive appears in **ChromeOS Files**.
-3. Copy/drag `usb_msc_test/build/usb_msc_test.uf2` onto the `RP2350` drive.
+3. Copy/drag `source/usb_msc_test/build/usb_msc_test.uf2` onto the `RP2350` drive.
 4. The board reboots automatically and begins running firmware (`GP16` WS2812 starts blinking blue while waiting for a flash drive).
 
 ## Building This Documentation Site

@@ -4,7 +4,7 @@ icon: lucide/layers
 
 # Firmware Architecture
 
-The active firmware workspace is [`usb_msc_test/`](../../usb_msc_test/), built on the **Raspberry Pi Pico SDK** (`rp2350-arm-s`, `PICO_BOARD=pico2`) with vendored **Pico-PIO-USB** and **FatFS**.
+The active firmware workspace is [`source/usb_msc_test/`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/tree/main/source/usb_msc_test), built on the **Raspberry Pi Pico SDK** (`rp2350-arm-s`, `PICO_BOARD=pico2`) with vendored **Pico-PIO-USB** and **FatFS**. Hardware bring-up and burn-in tests live alongside it under [`source/burn-in-test/`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/tree/main/source/burn-in-test).
 
 ## Software Stack
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 ## Key Configuration Settings
 
-### TinyUSB (`usb_msc_test/tusb_config.h`)
+### TinyUSB (`source/usb_msc_test/tusb_config.h`)
 
 - `CFG_TUSB_MCU = OPT_MCU_RP2040` (fallback matches SDK; `OPT_MCU_RP2350` does not exist in TinyUSB `0.18.0`)
 - `CFG_TUSB_OS = OPT_OS_PICO`
@@ -68,7 +68,7 @@ stateDiagram-v2
 - `CFG_TUH_ENABLED = 1`, `CFG_TUH_RPI_PIO_USB = 1`, `CFG_TUH_MAX_SPEED = OPT_MODE_FULL_SPEED`
 - `CFG_TUH_HUB = 1`, `CFG_TUH_MSC = 1`, `CFG_TUH_DEVICE_MAX = 4`, `CFG_TUH_MSC_BUFSIZE = 512`
 
-### FatFS (`usb_msc_test/third_party/fatfs/source/ffconf.h`)
+### FatFS (`source/usb_msc_test/third_party/fatfs/source/ffconf.h`)
 
 | Macro | Current Value | Notes |
 | :--- | :--- | :--- |
@@ -78,7 +78,7 @@ stateDiagram-v2
 | `FF_CODE_PAGE` | `932` | Default Shift-JIS; safe for ASCII, **recommend changing to `437` (U.S.)** for production. |
 | `FF_FS_NORTC` | `0` | Uses `get_fattime()` in `diskio.c` (currently hardcoded to `2026-12-24`; tie to GPS UTC later). |
 
-### Block I/O Safety (`usb_msc_test/diskio.c`)
+### Block I/O Safety (`source/usb_msc_test/diskio.c`)
 
 - Both `disk_read()` and `disk_write()` guard their `while` loops with `!s_io_done && s_msc_ready && !time_reached(deadline)` (`MSC_IO_TIMEOUT_MS = 5000`).
 - Zero-length requests (`count == 0`) return `RES_OK` immediately.

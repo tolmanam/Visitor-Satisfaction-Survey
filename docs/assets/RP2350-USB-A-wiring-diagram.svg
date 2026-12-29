@@ -1,165 +1,169 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
-  <rect width="880" height="500" fill="#0f172a" rx="12"/>
-  <text x="440" y="34" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Waveshare RP2350-USB-A (U1) — Carrier Pin Mapping &amp; Onboard Buses</text>
-  <text x="440" y="54" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="system-ui, -apple-system, sans-serif">Verify printed silkscreen pin order against physical board before routing U1</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" width="880" height="540" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+  <rect width="880" height="540" fill="#0f172a" rx="12"/>
+  <text x="440" y="32" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Waveshare RP2350-USB-A (U1) — Carrier Pin Mapping &amp; Onboard Buses</text>
+  <text x="440" y="51" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="system-ui, -apple-system, sans-serif">Matches official Waveshare schematic &amp; pinout (USB-C at top, USB-A at bottom)</text>
 
   <!-- Board Body -->
-  <rect x="315" y="102" width="250" height="330" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
-  <!-- USB-A Connector at top -->
-  <rect x="380" y="74" width="120" height="44" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
-  <rect x="392" y="84" width="96" height="22" rx="2" fill="#1e293b"/>
-  <text x="440" y="99" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">USB-A HOST</text>
-  <text x="440" y="132" text-anchor="middle" fill="#38bdf8" font-size="9.5">GP12 = D+  |  GP13 = D-</text>
-  <text x="440" y="145" text-anchor="middle" fill="#94a3b8" font-size="8.5">(PIO0 SM 0–2, DMA Ch 0)</text>
+  <rect x="315" y="92" width="250" height="350" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="2.5"/>
+
+  <!-- USB-C Console/Flash Port at TOP (Pin 1 5V / GP0 end, 2.88 mm overhang) -->
+  <rect x="395" y="72" width="90" height="32" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+  <text x="440" y="92" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">USB-C (UF2)</text>
 
   <!-- RP2350 Chip -->
-  <rect x="395" y="200" width="90" height="90" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="440" y="241" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">RP2350</text>
-  <text x="440" y="257" text-anchor="middle" fill="#94a3b8" font-size="9">120 MHz*</text>
-  <text x="440" y="271" text-anchor="middle" fill="#64748b" font-size="8">(*for PIO-USB)</text>
+  <rect x="395" y="186" width="90" height="82" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="440" y="223" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">RP2350A</text>
+  <text x="440" y="239" text-anchor="middle" fill="#94a3b8" font-size="9">120 MHz*</text>
+  <text x="440" y="253" text-anchor="middle" fill="#64748b" font-size="8">(*for PIO-USB)</text>
 
   <!-- Onboard WS2812 RGB LED -->
-  <rect x="395" y="315" width="90" height="40" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
-  <circle cx="415" cy="335" r="7" fill="#22c55e" stroke="#dcfce7" stroke-width="1.5"/>
-  <text x="453" y="331" text-anchor="middle" fill="#d1fae5" font-size="9" font-weight="700">WS2812</text>
-  <text x="453" y="344" text-anchor="middle" fill="#6ee7b7" font-size="8.5">GP16 (PIO1)</text>
+  <rect x="395" y="286" width="90" height="38" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <circle cx="415" cy="305" r="6.5" fill="#22c55e" stroke="#dcfce7" stroke-width="1.5"/>
+  <text x="453" y="301" text-anchor="middle" fill="#d1fae5" font-size="9" font-weight="700">WS2812</text>
+  <text x="453" y="314" text-anchor="middle" fill="#6ee7b7" font-size="8.5">GP16 (PIO1)</text>
 
-  <!-- USB-C Console/Flash Port at bottom -->
-  <rect x="395" y="408" width="90" height="30" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
-  <text x="440" y="427" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">USB-C (UF2)</text>
+  <!-- Internal USB-A Bus Labels -->
+  <text x="440" y="374" text-anchor="middle" fill="#38bdf8" font-size="9.5">GP12 = D+  |  GP13 = D-</text>
+  <text x="440" y="388" text-anchor="middle" fill="#94a3b8" font-size="8.5">(PIO0 SM 0–2, DMA Ch 0)</text>
 
-  <!-- Left Header (U1 Pins 1..9) -->
-  <!-- y positions: 162, 194, 226, 258, 290, 322, 354, 386, 418 -->
+  <!-- USB-A Connector at BOTTOM (GP9 / GP8 end, 9.80 mm overhang) -->
+  <rect x="380" y="408" width="120" height="50" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <rect x="392" y="420" width="96" height="24" rx="2" fill="#1e293b"/>
+  <text x="440" y="436" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">USB-A HOST</text>
+
+  <!-- Left Header (U1 Pins 1..9, top to bottom: y = 142..398, step 32) -->
   <g font-size="10.5">
     <!-- Pin 1: 5V -->
-    <circle cx="328" cy="162" r="7" fill="#f97316" stroke="#fed7aa" stroke-width="1.2"/>
-    <text x="342" y="166" fill="#f8fafc" font-weight="700">5V</text>
-    <line x1="255" y1="162" x2="321" y2="162" stroke="#f97316" stroke-width="2"/>
-    <rect x="36" y="149" width="219" height="26" rx="4" fill="#431407" stroke="#f97316" stroke-width="1.2"/>
-    <text x="145" y="166" text-anchor="middle" fill="#fed7aa">VSYS_MCU ← J2 (Door SW NO)</text>
+    <circle cx="328" cy="142" r="7" fill="#f97316" stroke="#fed7aa" stroke-width="1.2"/>
+    <text x="342" y="146" fill="#f8fafc" font-weight="700">5V</text>
+    <line x1="255" y1="142" x2="321" y2="142" stroke="#f97316" stroke-width="2"/>
+    <rect x="30" y="129" width="225" height="26" rx="4" fill="#431407" stroke="#f97316" stroke-width="1.2"/>
+    <text x="142.5" y="146" text-anchor="middle" fill="#fed7aa">VSYS_MCU ← J2 (Door SW NO)*</text>
 
     <!-- Pin 2: GND -->
-    <circle cx="328" cy="194" r="7" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.2"/>
-    <text x="342" y="198" fill="#f8fafc" font-weight="700">GND</text>
-    <line x1="255" y1="194" x2="321" y2="194" stroke="#94a3b8" stroke-width="2"/>
-    <rect x="36" y="181" width="219" height="26" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
-    <text x="145" y="198" text-anchor="middle" fill="#e2e8f0">Common Ground (GND plane)</text>
+    <circle cx="328" cy="174" r="7" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="342" y="178" fill="#f8fafc" font-weight="700">GND</text>
+    <line x1="255" y1="174" x2="321" y2="174" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="30" y="161" width="225" height="26" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="142.5" y="178" text-anchor="middle" fill="#e2e8f0">Common Ground (GND plane)</text>
 
     <!-- Pin 3: 3V3 -->
-    <circle cx="328" cy="226" r="7" fill="#fb7185" stroke="#fecdd3" stroke-width="1.2"/>
-    <text x="342" y="230" fill="#f8fafc" font-weight="700">3V3</text>
-    <line x1="255" y1="226" x2="321" y2="226" stroke="#fb7185" stroke-width="2"/>
-    <rect x="36" y="213" width="219" height="26" rx="4" fill="#4c0519" stroke="#fb7185" stroke-width="1.2"/>
-    <text x="145" y="230" text-anchor="middle" fill="#fecdd3">+3V3 (logic rail, labeled)</text>
+    <circle cx="328" cy="206" r="7" fill="#fb7185" stroke="#fecdd3" stroke-width="1.2"/>
+    <text x="342" y="210" fill="#f8fafc" font-weight="700">3V3</text>
+    <line x1="255" y1="206" x2="321" y2="206" stroke="#fb7185" stroke-width="2"/>
+    <rect x="30" y="193" width="225" height="26" rx="4" fill="#4c0519" stroke="#fb7185" stroke-width="1.2"/>
+    <text x="142.5" y="210" text-anchor="middle" fill="#fecdd3">+3V3 → U2 P36 (INA219 Vs)</text>
 
     <!-- Pin 4: GP29 -->
-    <circle cx="328" cy="258" r="7" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.2"/>
-    <text x="342" y="262" fill="#f8fafc" font-weight="700">GP29</text>
-    <line x1="255" y1="258" x2="321" y2="258" stroke="#ec4899" stroke-width="2"/>
-    <rect x="36" y="245" width="219" height="26" rx="4" fill="#500724" stroke="#ec4899" stroke-width="1.2"/>
-    <text x="145" y="262" text-anchor="middle" fill="#fbcfe8">BUZZER_GP29 → J5 Pin 1 (+)</text>
+    <circle cx="328" cy="238" r="7" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.2"/>
+    <text x="342" y="242" fill="#f8fafc" font-weight="700">GP29</text>
+    <line x1="255" y1="238" x2="321" y2="238" stroke="#ec4899" stroke-width="2"/>
+    <rect x="30" y="225" width="225" height="26" rx="4" fill="#500724" stroke="#ec4899" stroke-width="1.2"/>
+    <text x="142.5" y="242" text-anchor="middle" fill="#fbcfe8">BUZZER_GP29 → J5 P1 (+)</text>
 
     <!-- Pin 5: GP28 -->
-    <circle cx="328" cy="290" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
-    <text x="342" y="294" fill="#f8fafc" font-weight="700">GP28</text>
-    <line x1="255" y1="290" x2="321" y2="290" stroke="#eab308" stroke-width="2"/>
-    <rect x="36" y="277" width="219" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
-    <text x="145" y="294" text-anchor="middle" fill="#fef08a">LED5_GP28 → J4 Pin 5 (+)</text>
+    <circle cx="328" cy="270" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
+    <text x="342" y="274" fill="#f8fafc" font-weight="700">GP28</text>
+    <line x1="255" y1="270" x2="321" y2="270" stroke="#eab308" stroke-width="2"/>
+    <rect x="30" y="257" width="225" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
+    <text x="142.5" y="274" text-anchor="middle" fill="#fef08a">LED5_GP28 → J4 P5 (+)</text>
 
     <!-- Pin 6: GP27 -->
-    <circle cx="328" cy="322" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
-    <text x="342" y="326" fill="#f8fafc" font-weight="700">GP27</text>
-    <line x1="255" y1="322" x2="321" y2="322" stroke="#eab308" stroke-width="2"/>
-    <rect x="36" y="309" width="219" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
-    <text x="145" y="326" text-anchor="middle" fill="#fef08a">LED4_GP27 → J4 Pin 4 (+)*</text>
+    <circle cx="328" cy="302" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
+    <text x="342" y="306" fill="#f8fafc" font-weight="700">GP27</text>
+    <line x1="255" y1="302" x2="321" y2="302" stroke="#eab308" stroke-width="2"/>
+    <rect x="30" y="289" width="225" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
+    <text x="142.5" y="306" text-anchor="middle" fill="#fef08a">LED4_GP27 → J4 P4 (+)</text>
 
     <!-- Pin 7: GP26 -->
-    <circle cx="328" cy="354" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
-    <text x="342" y="358" fill="#f8fafc" font-weight="700">GP26</text>
-    <line x1="255" y1="354" x2="321" y2="354" stroke="#eab308" stroke-width="2"/>
-    <rect x="36" y="341" width="219" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
-    <text x="145" y="358" text-anchor="middle" fill="#fef08a">LED3_GP26 → J4 Pin 3 (+)*</text>
+    <circle cx="328" cy="334" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
+    <text x="342" y="338" fill="#f8fafc" font-weight="700">GP26</text>
+    <line x1="255" y1="334" x2="321" y2="334" stroke="#eab308" stroke-width="2"/>
+    <rect x="30" y="321" width="225" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
+    <text x="142.5" y="338" text-anchor="middle" fill="#fef08a">LED3_GP26 → J4 P3 (+)</text>
 
     <!-- Pin 8: GP10 -->
-    <circle cx="328" cy="386" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
-    <text x="342" y="390" fill="#f8fafc" font-weight="700">GP10</text>
-    <line x1="255" y1="386" x2="321" y2="386" stroke="#eab308" stroke-width="2"/>
-    <rect x="36" y="373" width="219" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
-    <text x="145" y="390" text-anchor="middle" fill="#fef08a">LED2_GP10 → J4 Pin 2 (+)</text>
+    <circle cx="328" cy="366" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
+    <text x="342" y="370" fill="#f8fafc" font-weight="700">GP10</text>
+    <line x1="255" y1="366" x2="321" y2="366" stroke="#eab308" stroke-width="2"/>
+    <rect x="30" y="353" width="225" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
+    <text x="142.5" y="370" text-anchor="middle" fill="#fef08a">LED2_GP10 → J4 P2 (+)</text>
 
     <!-- Pin 9: GP9 -->
-    <circle cx="328" cy="418" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
-    <text x="342" y="422" fill="#f8fafc" font-weight="700">GP9</text>
-    <line x1="255" y1="418" x2="321" y2="418" stroke="#eab308" stroke-width="2"/>
-    <rect x="36" y="405" width="219" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
-    <text x="145" y="422" text-anchor="middle" fill="#fef08a">LED1_GP9 → J4 Pin 1 (+)</text>
+    <circle cx="328" cy="398" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
+    <text x="342" y="402" fill="#f8fafc" font-weight="700">GP9</text>
+    <line x1="255" y1="398" x2="321" y2="398" stroke="#eab308" stroke-width="2"/>
+    <rect x="30" y="385" width="225" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
+    <text x="142.5" y="402" text-anchor="middle" fill="#fef08a">LED1_GP9 → J4 P1 (+)</text>
   </g>
 
-  <!-- Right Header (U1 Pins 18..10 top to bottom) -->
+  <!-- Right Header (U1 Pins 18..10, top to bottom: y = 142..398, step 32) -->
   <g font-size="10.5">
     <!-- Pin 18: GP0 -->
-    <circle cx="552" cy="162" r="7" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2"/>
-    <text x="538" y="166" text-anchor="end" fill="#f8fafc" font-weight="700">GP0</text>
-    <line x1="559" y1="162" x2="625" y2="162" stroke="#38bdf8" stroke-width="2"/>
-    <rect x="625" y="149" width="219" height="26" rx="4" fill="#082f49" stroke="#38bdf8" stroke-width="1.2"/>
-    <text x="734" y="166" text-anchor="middle" fill="#bae6fd">GPS_TX_GP0 → U2 P1 (UART0)</text>
+    <circle cx="552" cy="142" r="7" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2"/>
+    <text x="538" y="146" text-anchor="end" fill="#f8fafc" font-weight="700">GP0</text>
+    <line x1="559" y1="142" x2="625" y2="142" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="625" y="129" width="225" height="26" rx="4" fill="#082f49" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="737.5" y="146" text-anchor="middle" fill="#bae6fd">GPS_TX_GP0 → U2 P1 (RXD1)</text>
 
     <!-- Pin 17: GP1 -->
-    <circle cx="552" cy="194" r="7" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2"/>
-    <text x="538" y="198" text-anchor="end" fill="#f8fafc" font-weight="700">GP1</text>
-    <line x1="559" y1="194" x2="625" y2="194" stroke="#38bdf8" stroke-width="2"/>
-    <rect x="625" y="181" width="219" height="26" rx="4" fill="#082f49" stroke="#38bdf8" stroke-width="1.2"/>
-    <text x="734" y="198" text-anchor="middle" fill="#bae6fd">GPS_RX_GP1 → U2 P2 (UART0)</text>
+    <circle cx="552" cy="174" r="7" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2"/>
+    <text x="538" y="178" text-anchor="end" fill="#f8fafc" font-weight="700">GP1</text>
+    <line x1="559" y1="174" x2="625" y2="174" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="625" y="161" width="225" height="26" rx="4" fill="#082f49" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="737.5" y="178" text-anchor="middle" fill="#bae6fd">GPS_RX_GP1 ← U2 P2 (TXD1)</text>
 
     <!-- Pin 16: GP2 -->
-    <circle cx="552" cy="226" r="7" fill="#a78bfa" stroke="#ddd6fe" stroke-width="1.2"/>
-    <text x="538" y="230" text-anchor="end" fill="#f8fafc" font-weight="700">GP2</text>
-    <line x1="559" y1="226" x2="625" y2="226" stroke="#a78bfa" stroke-width="2"/>
-    <rect x="625" y="213" width="219" height="26" rx="4" fill="#2e1065" stroke="#a78bfa" stroke-width="1.2"/>
-    <text x="734" y="230" text-anchor="middle" fill="#ddd6fe">UPS_SDA_GP2 → U2 P4 (I2C1)</text>
+    <circle cx="552" cy="206" r="7" fill="#a78bfa" stroke="#ddd6fe" stroke-width="1.2"/>
+    <text x="538" y="210" text-anchor="end" fill="#f8fafc" font-weight="700">GP2</text>
+    <line x1="559" y1="206" x2="625" y2="206" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="625" y="193" width="225" height="26" rx="4" fill="#2e1065" stroke="#a78bfa" stroke-width="1.2"/>
+    <text x="737.5" y="210" text-anchor="middle" fill="#ddd6fe">UPS_SDA_GP2 ↔ U2 P9 (HAT GP6)</text>
 
     <!-- Pin 15: GP3 -->
-    <circle cx="552" cy="258" r="7" fill="#a78bfa" stroke="#ddd6fe" stroke-width="1.2"/>
-    <text x="538" y="262" text-anchor="end" fill="#f8fafc" font-weight="700">GP3</text>
-    <line x1="559" y1="258" x2="625" y2="258" stroke="#a78bfa" stroke-width="2"/>
-    <rect x="625" y="245" width="219" height="26" rx="4" fill="#2e1065" stroke="#a78bfa" stroke-width="1.2"/>
-    <text x="734" y="262" text-anchor="middle" fill="#ddd6fe">UPS_SCL_GP3 → U2 P5 (I2C1)</text>
+    <circle cx="552" cy="238" r="7" fill="#a78bfa" stroke="#ddd6fe" stroke-width="1.2"/>
+    <text x="538" y="242" text-anchor="end" fill="#f8fafc" font-weight="700">GP3</text>
+    <line x1="559" y1="238" x2="625" y2="238" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="625" y="225" width="225" height="26" rx="4" fill="#2e1065" stroke="#a78bfa" stroke-width="1.2"/>
+    <text x="737.5" y="242" text-anchor="middle" fill="#ddd6fe">UPS_SCL_GP3 → U2 P10 (HAT GP7)</text>
 
     <!-- Pin 14: GP4 -->
-    <circle cx="552" cy="290" r="7" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
-    <text x="538" y="294" text-anchor="end" fill="#f8fafc" font-weight="700">GP4</text>
-    <line x1="559" y1="290" x2="625" y2="290" stroke="#22c55e" stroke-width="2"/>
-    <rect x="625" y="277" width="219" height="26" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
-    <text x="734" y="294" text-anchor="middle" fill="#bbf7d0">BTN1_GP4 → J3 P1 (active-LOW)</text>
+    <circle cx="552" cy="270" r="7" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
+    <text x="538" y="274" text-anchor="end" fill="#f8fafc" font-weight="700">GP4</text>
+    <line x1="559" y1="270" x2="625" y2="270" stroke="#22c55e" stroke-width="2"/>
+    <rect x="625" y="257" width="225" height="26" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
+    <text x="737.5" y="274" text-anchor="middle" fill="#bbf7d0">BTN1_GP4 → J3 P1 (active-LOW)</text>
 
     <!-- Pin 13: GP5 -->
-    <circle cx="552" cy="322" r="7" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
-    <text x="538" y="326" text-anchor="end" fill="#f8fafc" font-weight="700">GP5</text>
-    <line x1="559" y1="322" x2="625" y2="322" stroke="#22c55e" stroke-width="2"/>
-    <rect x="625" y="309" width="219" height="26" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
-    <text x="734" y="326" text-anchor="middle" fill="#bbf7d0">BTN2_GP5 → J3 P2 (active-LOW)</text>
+    <circle cx="552" cy="302" r="7" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
+    <text x="538" y="306" text-anchor="end" fill="#f8fafc" font-weight="700">GP5</text>
+    <line x1="559" y1="302" x2="625" y2="302" stroke="#22c55e" stroke-width="2"/>
+    <rect x="625" y="289" width="225" height="26" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
+    <text x="737.5" y="306" text-anchor="middle" fill="#bbf7d0">BTN2_GP5 → J3 P2 (active-LOW)</text>
 
     <!-- Pin 12: GP6 -->
-    <circle cx="552" cy="354" r="7" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
-    <text x="538" y="358" text-anchor="end" fill="#f8fafc" font-weight="700">GP6</text>
-    <line x1="559" y1="354" x2="625" y2="354" stroke="#22c55e" stroke-width="2"/>
-    <rect x="625" y="341" width="219" height="26" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
-    <text x="734" y="358" text-anchor="middle" fill="#bbf7d0">BTN3_GP6 → J3 P3 (active-LOW)</text>
+    <circle cx="552" cy="334" r="7" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
+    <text x="538" y="338" text-anchor="end" fill="#f8fafc" font-weight="700">GP6</text>
+    <line x1="559" y1="334" x2="625" y2="334" stroke="#22c55e" stroke-width="2"/>
+    <rect x="625" y="321" width="225" height="26" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
+    <text x="737.5" y="338" text-anchor="middle" fill="#bbf7d0">BTN3_GP6 → J3 P3 (active-LOW)</text>
 
     <!-- Pin 11: GP7 -->
-    <circle cx="552" cy="386" r="7" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
-    <text x="538" y="390" text-anchor="end" fill="#f8fafc" font-weight="700">GP7</text>
-    <line x1="559" y1="386" x2="625" y2="386" stroke="#22c55e" stroke-width="2"/>
-    <rect x="625" y="373" width="219" height="26" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
-    <text x="734" y="390" text-anchor="middle" fill="#bbf7d0">BTN4_GP7 → J3 P4 (active-LOW)</text>
+    <circle cx="552" cy="366" r="7" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
+    <text x="538" y="370" text-anchor="end" fill="#f8fafc" font-weight="700">GP7</text>
+    <line x1="559" y1="366" x2="625" y2="366" stroke="#22c55e" stroke-width="2"/>
+    <rect x="625" y="353" width="225" height="26" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
+    <text x="737.5" y="370" text-anchor="middle" fill="#bbf7d0">BTN4_GP7 → J3 P4 (active-LOW)</text>
 
     <!-- Pin 10: GP8 -->
-    <circle cx="552" cy="418" r="7" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
-    <text x="538" y="422" text-anchor="end" fill="#f8fafc" font-weight="700">GP8</text>
-    <line x1="559" y1="418" x2="625" y2="418" stroke="#22c55e" stroke-width="2"/>
-    <rect x="625" y="405" width="219" height="26" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
-    <text x="734" y="422" text-anchor="middle" fill="#bbf7d0">BTN5_GP8 → J3 P5 (active-LOW)</text>
+    <circle cx="552" cy="398" r="7" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
+    <text x="538" y="402" text-anchor="end" fill="#f8fafc" font-weight="700">GP8</text>
+    <line x1="559" y1="398" x2="625" y2="398" stroke="#22c55e" stroke-width="2"/>
+    <rect x="625" y="385" width="225" height="26" rx="4" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
+    <text x="737.5" y="402" text-anchor="middle" fill="#bbf7d0">BTN5_GP8 → J3 P5 (active-LOW)</text>
   </g>
 
-  <text x="440" y="474" text-anchor="middle" fill="#fde047" font-size="11" font-family="system-ui, -apple-system, sans-serif">*Archived Arduino-Pico smoke test swapped GP26 (buzzer) and GP27 (external LED). Reconcile before porting firmware.</text>
+  <text x="440" y="486" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="system-ui, -apple-system, sans-serif">Internal onboard GPIOs: GP12 (USB-A D+, R13 1.5 kΩ), GP13 (USB-A D-), GP16 (WS2812B-0807)</text>
+  <text x="440" y="504" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="system-ui, -apple-system, sans-serif">Unexposed (NC) GPIOs: GP11, GP14, GP15, GP17–GP25  |  Pico-UPS-B INA219 addr: 0x40 (A0=A1=GND)</text>
+  <text x="440" y="523" text-anchor="middle" fill="#fca5a5" font-size="10.5" font-family="system-ui, -apple-system, sans-serif">*Direct VSYS tie: never plug a laptop into USB-C while VSYS_MCU is powered (no backfeed diode).</text>
 </svg>

@@ -16,15 +16,15 @@ icon: lucide/milestone
 ## Next (In Order)
 
 1. **Bench-test `hello.txt` MSC firmware**
-   - [ ] Flash `usb_msc_test/build/usb_msc_test.uf2` and run the [Phase 1 bench test](testing/qualification-plan.md#phase-1-hellotxt-msc-bench-test-immediate-next-gate).
+   - [ ] Flash `source/usb_msc_test/build/usb_msc_test.uf2` and run the [Phase 1 bench test](testing/qualification-plan.md#phase-1-hellotxt-msc-bench-test-immediate-next-gate).
 2. **Finalize & fabricate carrier PCB (×3)**
-   - [ ] Run `generate_kicad_project.py`, verify `U1` pin order against physical board, add USB-A/USB-C edge clearance, consider 7-pin JST-XH keying for `J4`, route & pour `GND`, and order boards.
+   - [ ] Re-open regenerated `nature_center_carrier/` (`rev 1.3`: `U1 GP2/GP3` `I2C1` → `U2.9/U2.10`, `+3V3` → `U2.36`, contiguous `GP4–GP8` buttons, corrected `U1`/`U2` overhangs), resolve `U1` USB-A vs. `J1` clearance, confirm whether `4.7 kΩ` `I2C1` pull-ups are needed, consider 7-pin JST-XH keying for `J4`, verify against physical boards, route & pour `GND`, pass DRC/ERC, and order boards.
 3. **Port remaining firmware subsystems**
    - [ ] Reconcile `GP26–GP29` pin assignments (`LED3–LED5` on `GP26–GP28`, buzzer PWM on `GP29`).
    - [ ] Add debounced active-LOW button scanner on `GP4–GP8` (`INPUT_PULLUP`) and active-HIGH LED control on `GP9, GP10, GP26–GP28`.
    - [ ] Port non-repeating `SoundPreset` piezo sequencer to `GP29`.
    - [ ] Add `UART0` (`GP0`/`GP1`, `9600` baud) NMEA parser for `RMC`/`GGA` and wire `get_fattime()` to GPS UTC when fix is valid.
-   - [ ] Add `I2C1` (`GP2`/`GP3`) telemetry reader for `Pico-UPS-B`.
+   - [ ] Add `I2C1` (`GP2`/`GP3`, `INA219` `0x40`) telemetry reader for `Pico-UPS-B`.
    - [ ] Switch FatFS `FF_CODE_PAGE` from `932` to `437`.
    - [ ] Implement bounded RAM ring buffer + `f_sync()` CSV writer matching `utc_date,utc_time,latitude,longitude,fix_status,sentences,uptime_ms`.
 4. **Qualify flash drives & assemble 3 field units**

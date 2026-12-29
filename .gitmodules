@@ -1,6 +1,6 @@
 [submodule "usb_msc_test/third_party/Pico-PIO-USB"]
-	path = usb_msc_test/third_party/Pico-PIO-USB
+	path = source/usb_msc_test/third_party/Pico-PIO-USB
 	url = https://github.com/sekigon-gonnoc/Pico-PIO-USB.git
 [submodule "usb_msc_test/third_party/fatfs"]
-	path = usb_msc_test/third_party/fatfs
+	path = source/usb_msc_test/third_party/fatfs
 	url = https://github.com/abbrev/fatfs.git

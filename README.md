@@ -6,6 +6,15 @@ Hardware, firmware, carrier PCB, and testing documentation for three wall-mounta
 
 A nature center manager needed a simple way to collect visitor feedback across three sites without paying costly recurring fees for commercial hardware. We skipped connected platforms like ESP32 (Wi-Fi/Bluetooth) because managed county networks and non-IT staffing make networked devices brittle over time. Instead, each unit runs completely offline, uses GPS for accurate timestamps and zero-configuration site identification across the three locations, and logs a plain CSV to a removable USB thumb drive that staff can pull easily. See [Background & Design Rationale](docs/index.md#background-design-rationale) for details.
 
+## Repository Layout
+
+| Path | Purpose |
+| :--- | :--- |
+| [`src/`](src/) | Python source & tooling (including [`src/nature_center/generate_kicad_project.py`](src/nature_center/generate_kicad_project.py)) |
+| [`source/`](source/) | Microcontroller firmware & hardware tests ([`usb_msc_test/`](source/usb_msc_test/), [`burn-in-test/`](source/burn-in-test/)) |
+| [`nature_center_carrier/`](nature_center_carrier/) | Generated KiCad 8/9/10 carrier PCB project (`rev 1.3`) |
+| [`docs/`](docs/) | Zensical documentation site & official hardware PDFs (`docs/assets/`) |
+
 ## Documentation
 
 Read the full documentation on GitHub Pages:
