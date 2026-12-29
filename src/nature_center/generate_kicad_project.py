@@ -202,13 +202,13 @@ def make_sch():
     return f"""(kicad_sch
   (version 20231120)
   (generator "nature_center_carrier_gen")
-  (generator_version "1.7")
+  (generator_version "1.7.1")
   (uuid "{uid()}")
   (paper "A4")
   (title_block
     (title "Nature Center GPS Button-Logging Carrier PCB")
     (date "2026-12-29")
-    (rev "1.7")
+    (rev "1.7.1")
     (comment 1 "Flat layout: RP2350-USB-A + Pico-UPS-B + Pico-GPS-L76X + PID 4090")
   )
 {body}
@@ -297,7 +297,7 @@ def make_footprint_single_row(ref, val, lib_name, x, y, pin_nets, is_jst=True, a
 
     t_ref = fp_text("reference", ref, 0.5, -4.0)
     t_val = fp_text("value", val, 0.5, h + 4.0, "F.Fab")
-    rot_clause = f" (angle {angle:.1f})" if angle else ""
+    rot_clause = f" {angle:.1f}" if angle else ""
 
     return f"""  (footprint "{lib_name}" (layer "F.Cu")
     (at {x:.3f} {y:.3f}{rot_clause})
@@ -309,7 +309,7 @@ def make_footprint_single_row(ref, val, lib_name, x, y, pin_nets, is_jst=True, a
   )"""
 
 
-def make_footprint_usbc_4090(ref, x, y, pin_nets, angle=270.0):
+def make_footprint_usbc_4090(ref, x, y, pin_nets, angle=180.0):
     """1x06 2.54mm header with physical Adafruit PID 4090 outline and M2 holes."""
     pads = [pad_thru(str(i + 1), 0.0, i * 2.54, net) for i, net in enumerate(pin_nets)]
     h = (len(pin_nets) - 1) * 2.54
@@ -328,7 +328,7 @@ def make_footprint_usbc_4090(ref, x, y, pin_nets, angle=270.0):
 
     t_ref = fp_text("reference", ref, -6.3, -3.5)
     t_val = fp_text("value", "Adafruit_USBC_4090", -6.3, h + 3.8, "F.Fab")
-    rot_clause = f" (angle {angle:.1f})" if angle else ""
+    rot_clause = f" {angle:.1f}" if angle else ""
 
     return f"""  (footprint "Module_Breakout:Adafruit_USB_C_4090" (layer "F.Cu")
     (at {x:.3f} {y:.3f}{rot_clause})
@@ -419,8 +419,8 @@ def make_pcb():
         board_w=21.00, board_h=55.95, pin_nets=u3_nets, top_overhang=5.82
     )
 
-    # J1 rotated 270 deg so receptacle faces toward the right edge
-    j1 = make_footprint_usbc_4090("J1", 174.0, 74.0, ["VBUS_IN", "GND", "", "", "", ""], angle=270.0)
+    # J1 rotated 180 deg so its -X body extends toward the right edge (+X)
+    j1 = make_footprint_usbc_4090("J1", 173.0, 62.0, ["VBUS_IN", "GND", "", "", "", ""], angle=180.0)
 
     bank_y = by + bh - 20.0
     j2 = make_footprint_single_row(
@@ -456,7 +456,7 @@ def make_pcb():
     return f"""(kicad_pcb
   (version 20240108)
   (generator "nature_center_carrier_gen")
-  (generator_version "1.7")
+  (generator_version "1.7.1")
   (general
     (thickness 1.6)
     (legacy_teardrops no)
@@ -503,13 +503,19 @@ def make_pcb():
 
 def main():
     os.makedirs(PROJECT_DIR, exist_ok=True)
+    pro_text = make_pro()
+    sch_text = make_sch()
+    pcb_text = make_pcb()
+
+    assert pcb_text.count("(") == pcb_text.count(")"), "Unbalanced parentheses in .kicad_pcb"
+
     with open(os.path.join(PROJECT_DIR, f"{PROJECT_NAME}.kicad_pro"), "w") as f:
-        f.write(make_pro())
+        f.write(pro_text)
     with open(os.path.join(PROJECT_DIR, f"{PROJECT_NAME}.kicad_sch"), "w") as f:
-        f.write(make_sch())
+        f.write(sch_text)
     with open(os.path.join(PROJECT_DIR, f"{PROJECT_NAME}.kicad_pcb"), "w") as f:
-        f.write(make_pcb())
-    print(f"Updated KiCad project in ./{PROJECT_DIR}/ (v1.7: J1 rotated 270 deg, bottom bank J2-J5)")
+        f.write(pcb_text)
+    print(f"Updated KiCad project in ./{PROJECT_DIR}/ (v1.7.1: J1 angle 180, bottom bank J2-J5)")
 
 
 if __name__ == "__main__":
