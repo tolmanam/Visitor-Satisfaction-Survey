@@ -104,14 +104,14 @@
     <text x="538" y="146" text-anchor="end" fill="#f8fafc" font-weight="700">GP0</text>
     <line x1="559" y1="142" x2="625" y2="142" stroke="#38bdf8" stroke-width="2"/>
     <rect x="625" y="129" width="225" height="26" rx="4" fill="#082f49" stroke="#38bdf8" stroke-width="1.2"/>
-    <text x="737.5" y="146" text-anchor="middle" fill="#bae6fd">GPS_TX_GP0 → U2 P1 (RXD1)</text>
+    <text x="737.5" y="146" text-anchor="middle" fill="#bae6fd">GPS_TX_GP0 → U3 P1 (RXD1)</text>
 
     <!-- Pin 17: GP1 -->
     <circle cx="552" cy="174" r="7" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2"/>
     <text x="538" y="178" text-anchor="end" fill="#f8fafc" font-weight="700">GP1</text>
     <line x1="559" y1="174" x2="625" y2="174" stroke="#38bdf8" stroke-width="2"/>
     <rect x="625" y="161" width="225" height="26" rx="4" fill="#082f49" stroke="#38bdf8" stroke-width="1.2"/>
-    <text x="737.5" y="178" text-anchor="middle" fill="#bae6fd">GPS_RX_GP1 ← U2 P2 (TXD1)</text>
+    <text x="737.5" y="178" text-anchor="middle" fill="#bae6fd">GPS_RX_GP1 ← U3 P2 (TXD1)</text>
 
     <!-- Pin 16: GP2 -->
     <circle cx="552" cy="206" r="7" fill="#a78bfa" stroke="#ddd6fe" stroke-width="1.2"/>

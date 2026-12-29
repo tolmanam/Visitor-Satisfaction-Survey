@@ -12,7 +12,7 @@ A nature center manager needed a simple way to collect visitor feedback across t
 | :--- | :--- |
 | [`src/`](src/) | Python source & tooling (including [`src/nature_center/generate_kicad_project.py`](src/nature_center/generate_kicad_project.py)) |
 | [`source/`](source/) | Microcontroller firmware & hardware tests ([`usb_msc_test/`](source/usb_msc_test/), [`burn-in-test/`](source/burn-in-test/)) |
-| [`nature_center_carrier/`](nature_center_carrier/) | Generated KiCad 8/9/10 carrier PCB project (`rev 1.3`) |
+| [`nature_center_carrier/`](nature_center_carrier/) | Generated KiCad 8/9/10 carrier PCB project (`v1.7.1`, `145 × 88 mm` flat layout) |
 | [`docs/`](docs/) | Zensical documentation site & official hardware PDFs (`docs/assets/`) |
 
 ## Documentation

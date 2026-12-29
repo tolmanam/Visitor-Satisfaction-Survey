@@ -9,11 +9,11 @@
 - GPS provides accurate UTC time and rough location to distinguish the 3 sites with zero user configuration.
 - USB thumb drive is the intended CSV export method for staff simplicity.
 
-## Current Status (Verified Dec 26, 2026)
-- Firmware `source/usb_msc_test/build/usb_msc_test.uf2` (112 KB, text=61024, bss=11032) BUILDS AND LINKS CLEANLY (83/83 targets, 0 warnings).
-- The TinyUSB hcd_* linker mismatch from the initial handoff is RESOLVED.
-- Pending: physical bench test of hello.txt write/sync/close and clean desktop mount after power-off (reconfigure CMake once after moving under source/).
-- Hardware: KiCad 8/9/10 carrier PCB generator src/nature_center/generate_kicad_project.py rev 1.3 (105 x 80 mm board, JST-XH harnesses, U1 GP2/GP3 I2C1 -> U2.9/U2.10 + 3V3 on U2.36, contiguous GP4-GP8 buttons).
+## Current Status (Verified Dec 29, 2026)
+- Firmware `source/usb_msc_test/build/usb_msc_test.uf2` (112 KB, text=61024, bss=11032) BUILDS AND LINKS CLEANLY (CMakeCache configured under source/usb_msc_test/build).
+- The TinyUSB hcd_* linker mismatch from the initial handoff is RESOLVED. `usb_msc_test` only uses GP12/GP13/GP16 (no carrier pinout drift).
+- Pending: physical bench test of hello.txt write/sync/close, interior USB-A patch-panel jumper with FatFs, and door-interlock power-down behavior.
+- Hardware: KiCad 8/9/10 carrier PCB generator `src/nature_center/generate_kicad_project.py` v1.7.1 — flat, non-stacked 145 x 88 mm board (origin 50, 40; H1-H4 M3; U1 RP2350-USB-A, U2 Pico-UPS-B, U3 Pico-GPS-L76X; J1 PID 4090 rotated 180 deg with M2 holes; bottom-edge JST-XH bank J2-J5 with 10-12 mm strain-relief margin; balanced-parens assertion). Pending DRC for J1 vs H2/H4/right Edge.Cuts, U2/U3 net & overhang check, and GND/VBUS_IN copper pours.
 
 ## Environment & Constraints
 - Repo: /home/amtolma/sandbox/nature-center
@@ -32,17 +32,17 @@
 3. Call set_sys_clock_khz(120000, true) BEFORE ws2812_init() and tuh_init() (RP2350 default 150 MHz is not a multiple of 12 MHz).
 4. Keep PIO-USB on pio0 (SM 0-2, DMA ch 0) and WS2812 on pio1 (SM 0).
 5. Host-only build: pico_enable_stdio_usb=0, pico_enable_stdio_uart=0 (GP0/GP1 are GPS UART0).
-6. Waveshare RP2350-USB-A does NOT stack on Pico HATs; only Pico-UPS-B + Pico-GPS-L76X stack on U2 (40-pin header). Direct VSYS tie (no backfeed diode): NEVER plug laptop USB-C while VSYS_MCU is powered.
-7. Door interlock SPDT roller lever switch (COM -> NO) sits on VSYS rail (VSYS_UPS -> VSYS_MCU); opening door cuts power (cold boot on swap).
-8. Carrier rev 1.3 pinout (from docs/assets/ PDFs) is authoritative: U1 GP2/GP3 (I2C1) cross-routed on carrier PCB to Pico-UPS-B U2.9/U2.10 (HAT GP6/GP7, INA219 0x40, 0.01 ohm shunt) + +3V3 on U2.36; GP4-GP8=BTN1-BTN5 (contiguous); GP9/GP10/GP26-GP28=LED1-LED5; GP29=buzzer. Only GP0-GP10 & GP26-GP29 are exposed on P1 (GP11, GP14, GP15, GP17-GP25 are NC). Note: Pico-UPS-B-Schematic.pdf has NO R13 (R13 is the 1.5k USB-A D+ pull-up on RP2350-USB-A). Old smoke test swapped GP26=buzzer, GP27=ext LED.
+6. Flat non-stacked layout (v1.7.1): Waveshare RP2350-USB-A (15.24 mm row) cannot stack on 40-pin Pico boards (17.78 mm row). U1 (RP2350-USB-A), U2 (Pico-UPS-B), and U3 (Pico-GPS-L76X) sit flat side by side so GPS antenna stays clear of UPS/Li-Po. Route USB-A via short interior patch-panel jumper. Direct VSYS tie (no backfeed diode): RP2350 USB-C is service-only when VSYS_MCU is off.
+7. Continuous GND; door interlock SPDT roller lever switch (COM -> NO) switches VSYS rail (VSYS_UPS -> VSYS_MCU), NEVER GND (cold boot on swap).
+8. Carrier v1.7.1 pinout (from docs/assets/ PDFs) is authoritative: U1 GP0/GP1 (UART0) -> U3.1/U3.2 (Pico-GPS-L76X); U1 GP2/GP3 (I2C1) -> U2.9/U2.10 (Pico-UPS-B HAT GP6/GP7, INA219 0x40, 0.01 ohm shunt) + +3V3 -> U2.36; GP4-GP8=BTN1-BTN5 (J3); GP9/GP10/GP26-GP28=LED1-LED5 (J4, internal 12V resistors, 3.3V direct drive); GP29=buzzer (J5). Only GP0-GP10 & GP26-GP29 are exposed on P1 (GP11, GP14, GP15, GP17-GP25 are NC). Note: Pico-UPS-B-Schematic.pdf has NO R13 (R13 is the 1.5k USB-A D+ pull-up on RP2350-USB-A). Old smoke test swapped GP26=buzzer, GP27=ext LED.
 
-## Pin Map (Carrier PCB rev 1.3)
-- GP0 TX / GP1 RX: GPS UART0 (9600 baud) -> U2 P1 (RXD1) / P2 (TXD1)
+## Pin Map (Carrier PCB v1.7.1)
+- GP0 TX / GP1 RX: GPS UART0 (9600 baud) -> U3 P1 (RXD1) / P2 (TXD1)
 - GP2 SDA / GP3 SCL: Pico-UPS-B INA219 I2C1 (0x40) -> U2 P9/P10 (HAT GP6/GP7) (+3V3 -> U2 P36)
-- GP4-GP8: 5x arcade button switches (active-LOW, INPUT_PULLUP, COM->GND) -> J3 (JST-XH 6P)
-- GP9, GP10, GP26-GP28: 5x arcade button LEDs (3.3V active-HIGH direct drive) -> J4 (JST-XH 6P)
-- GP29: Passive piezo buzzer (+ to GP29, - to GND) -> J5 (JST-XH 2P)
-- GP12 D+ / GP13 D-: Onboard PIO USB-A host flash bus (USB-A end = 9.80 mm overhang; USB-C end = 2.88 mm overhang)
+- GP4-GP8: 5x arcade button switches (active-LOW, INPUT_PULLUP, COM->GND) -> J3 (BTN_SW_6P, JST-XH 6P)
+- GP9, GP10, GP26-GP28: 5x arcade button LEDs (3.3V active-HIGH direct drive) -> J4 (BTN_LED_6P, JST-XH 6P)
+- GP29: Passive piezo buzzer (+ to GP29, - to GND) -> J5 (BUZZER_2P, JST-XH 2P)
+- GP12 D+ / GP13 D-: Onboard PIO USB-A host flash bus (patch-panel jumper; USB-A end = 9.80 mm overhang, USB-C end = 2.88 mm overhang)
 - GP16: Onboard WS2812B-0807 RGB status LED (blue blink=waiting, amber=writing, green blink=OK, red fast blink=error)
 
 ## CSV Schema

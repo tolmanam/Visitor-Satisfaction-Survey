@@ -45,11 +45,11 @@ Violating any of these will cause silent failure, hardware damage, or broken bui
 3. **`clk_sys` Must Be a Multiple of 12 MHz:** RP2350 boots at `150 MHz`, which cannot cleanly divide to PIO-USB's `48 MHz`/`96 MHz` rates. Always call `set_sys_clock_khz(120000, true);` **before** `ws2812_init()` and `tuh_init()`.
 4. **PIO Block Separation:** `pio0` (SM `0, 1, 2` + DMA ch `0`) is reserved for `Pico-PIO-USB` (`GP12`/`GP13`). Keep the onboard WS2812 RGB LED (`GP16`) on `pio1` (SM `0`).
 5. **Host-Only Mode Disables `pico_stdio_usb`:** Keep `pico_enable_stdio_usb(usb_msc_test 0)` unless you explicitly implement dual-role USB (linking `tinyusb_device` on rhport `0` alongside `tinyusb_host` on rhport `1`). Keep `pico_enable_stdio_uart(usb_msc_test 0)` so debug `printf()` does not transmit garbage into GPS `UART0` (`GP0`/`GP1`).
-6. **Hardware Stacking & Power:** Waveshare RP2350-USB-A does **not** directly stack on Pico HATs. Only `Pico-UPS-B` and `Pico-GPS-L76X` stack on `U2` (40-pin Pico header). Keep the door interlock switch (`COM` → `NO`) on the `VSYS` rail between `Pico-UPS-B` (`VSYS_UPS`) and `RP2350-USB-A` (`VSYS_MCU`).
-   - **Direct `VSYS` tie (no backfeed diode):** Per `docs/assets/RP2350-USB-A-Schematic.pdf`, USB-C `VBUS`, header `5V` (`VSYS`), and USB-A `VBUS` are tied directly together — **never connect a laptop to USB-C while `VSYS_MCU` is powered.**
-   - **`Pico-UPS-B` `INA219` telemetry (`0x40`, `0.01 Ω` shunt `R1`):** Hard-wired on the HAT to **`U2.9` (`SDA`, silkscreened `GP6`)** and **`U2.10` (`SCL`, silkscreened `GP7`)**, and powered from **`+3V3` on `U2.36`**. Because `U1` is mounted beside `U2` rather than stacked, the carrier PCB (`rev 1.3`) cross-routes **`U1` `GP2`/`GP3` (hardware `I2C1`) → `U2.9`/`U2.10`** so `GP4–GP8` remain contiguous for buttons (neither HAT uses `U2.4`/`U2.5`). Earlier notes saying "leave `R13` untouched on `Pico-UPS-B`" were inaccurate: `Pico-UPS-B-Schematic.pdf` has no `R13` (`R13` is the 1.5 kΩ USB-A `D+` pull-up on `RP2350-USB-A`).
-7. **Pin Reconciliation (`GP2–GP8`, `GP26–GP29`):** Target carrier PCB **`rev 1.3`** mapping is authoritative: `GP2`/`GP3` = `Pico-UPS-B` `I2C1` (`SDA`/`SCL` → `U2.9`/`U2.10`); `GP4–GP8` = `BTN1–BTN5` (contiguous); `GP9, GP10, GP26–GP28` = `LED1–LED5`; `GP29` = passive piezo buzzer. Only `GP0–GP10` and `GP26–GP29` are exposed on `P1` (`GP11, GP14, GP15, GP17–GP25` are `NC`; `GP12/13/16` are onboard USB-A/WS2812). The old Arduino-Pico smoke test swapped `GP26` (buzzer) and `GP27` (external LED) — **do not copy smoke-test pin constants blindly.**
-8. **Official Board Dimensions (from `docs/assets/`):** `src/nature_center/generate_kicad_project.py` (`rev 1.3`) generates a **`105.0 × 80.0 mm`** board (`Edge.Cuts` `(50, 40)` → `(155, 120)`), `U1` (`17.50 × 33.00 mm`, `15.24 mm` row, USB-C top `2.88 mm` overhang, USB-A bottom `9.80 mm` overhang), and `U2` (`21.00 × 55.95 mm` GPS envelope, `17.78 mm` row, `5.82 mm` top overhang). *(Reference image for `Pico-UPS-A` is `60.00 mm` long; verify `Pico-UPS-B` overhang and `U1` USB-A vs. `J1` clearance before fab.)*
+6. **Hardware Layout & Power (Flat, Non-Stacked `v1.7.1`):** Waveshare RP2350-USB-A (`15.24 mm` row spacing) cannot directly stack with 40-pin Pico boards (`17.78 mm` row spacing). Carrier PCB `v1.7.1` places **`U1` (`RP2350-USB-A`), `U2` (`Pico-UPS-B`), and `U3` (`Pico-GPS-L76X`) flat side by side** so nothing is cantilevered and the GPS patch antenna stays clear of the UPS/Li-Po battery. Route the USB-A flash drive via a short, strain-relieved interior **patch-panel jumper**. Keep `GND` continuous; the door interlock switch (`COM` → `NO`) switches `VSYS` (`VSYS_UPS` → `VSYS_MCU`), never `GND`.
+   - **Direct `VSYS` tie (no backfeed diode):** Per `docs/assets/RP2350-USB-A-Schematic.pdf`, USB-C `VBUS`, header `5V` (`VSYS`), and USB-A `VBUS` are tied directly together — **treat RP2350 USB-C as a service-only lead when `VSYS_MCU` is off.**
+   - **`Pico-UPS-B` `INA219` telemetry (`0x40`, `0.01 Ω` shunt `R1`):** Hard-wired on the HAT to **`U2.9` (`SDA`, silkscreened `GP6`)** and **`U2.10` (`SCL`, silkscreened `GP7`)**, and powered from **`+3V3` on `U2.36`**. The carrier PCB (`v1.7.1`) cross-routes **`U1` `GP2`/`GP3` (hardware `I2C1`) → `U2.9`/`U2.10`** so `GP4–GP8` remain contiguous for buttons, and routes **`U1` `GP0`/`GP1` (`UART0`) → `U3.1`/`U3.2`** (`Pico-GPS-L76X`). Earlier notes saying "leave `R13` untouched on `Pico-UPS-B`" were inaccurate: `Pico-UPS-B-Schematic.pdf` has no `R13` (`R13` is the 1.5 kΩ USB-A `D+` pull-up on `RP2350-USB-A`).
+7. **Pin Reconciliation (`GP2–GP8`, `GP26–GP29`):** Target carrier PCB **`v1.7.1`** mapping is authoritative: `GP0`/`GP1` = `Pico-GPS-L76X` `UART0` (`U3.1`/`U3.2`); `GP2`/`GP3` = `Pico-UPS-B` `I2C1` (`SDA`/`SCL` → `U2.9`/`U2.10`, `+3V3` → `U2.36`); `GP4–GP8` = `BTN1–BTN5` (`J3`); `GP9, GP10, GP26–GP28` = `LED1–LED5` (`J4`, internal 12 V resistors for 3.3 V direct drive); `GP29` = passive piezo buzzer (`J5`). Only `GP0–GP10` and `GP26–GP29` are exposed on `P1` (`GP11, GP14, GP15, GP17–GP25` are `NC`; `GP12/13/16` are onboard USB-A/WS2812). The old Arduino-Pico smoke test swapped `GP26` (buzzer) and `GP27` (external LED) — **do not copy smoke-test pin constants blindly.** (`source/usb_msc_test/` only uses `GP12`/`GP13`/`GP16`, so it has no pinout drift.)
+8. **Official Board Dimensions (`v1.7.1`):** `src/nature_center/generate_kicad_project.py` (`v1.7.1`) generates a **`145.0 × 88.0 mm`** flat-layout board (`Edge.Cuts` `(50, 40)` → `(195, 128)`), with `H1–H4` M3 corner holes, `U1` (`17.50 × 33.00 mm`, `15.24 mm` row, USB-C top `2.88 mm` / USB-A bottom `9.80 mm` overhang), `U2` (`21.00 × 51.00 mm` `Pico-UPS-B`, `17.78 mm` row, `top_overhang=4.80 mm` — note `-2.06 mm` bottom overhang to verify), `U3` (`21.00 × 55.95 mm` `Pico-GPS-L76X`, `17.78 mm` row, `5.82 mm` top overhang), rotated **`J1`** (`Adafruit_USB_C_4090`, `angle=180.0` at `(173.0, 62.0)`, M2 holes at `(184.5, 50.5)` and `(184.5, 60.8)`), and bottom-edge JST-XH harness bank **`J2–J5`** (`y = 108.0 mm`, `angle=90.0`, `10–12 mm` strain-relief margin). `main()` asserts balanced parentheses in `.kicad_pcb`.
 
 ## Key Files to Inspect First
 
@@ -57,19 +57,19 @@ Violating any of these will cause silent failure, hardware damage, or broken bui
 
 | File | Purpose |
 | :--- | :--- |
-| [`src/nature_center/generate_kicad_project.py`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/blob/main/src/nature_center/generate_kicad_project.py) | Single source of truth for the KiCad 8/9/10 carrier PCB generator (`rev 1.3`). |
+| [`src/nature_center/generate_kicad_project.py`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/blob/main/src/nature_center/generate_kicad_project.py) | Single source of truth for the KiCad 8/9/10 carrier PCB generator (`v1.7.1`, `145 × 88 mm` flat layout). |
 | [`source/usb_msc_test/CMakeLists.txt`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/blob/main/source/usb_msc_test/CMakeLists.txt) | Links `pico_pio_usb`, `tinyusb_host`, FatFS, and `hcd_pio_usb.c`; defines `PIO_USB_DP_PIN_DEFAULT=12` and `PIO_USB_USE_TINYUSB`; disables USB/UART stdio. |
 | [`source/usb_msc_test/tusb_config.h`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/blob/main/source/usb_msc_test/tusb_config.h) | TinyUSB host-only config (`CFG_TUH_RPI_PIO_USB=1`, `CFG_TUSB_RHPORT1_MODE`, `CFG_TUH_MSC=1`, `CFG_TUH_HUB=1`). |
 | [`source/usb_msc_test/main.c`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/blob/main/source/usb_msc_test/main.c) | `120 MHz` clock init, `pio1` WS2812 status LED (`GP16`), `tuh_configure`/`tuh_init` on port `1`, `hello.txt` writer with retry & full return-code checks. |
 | [`source/usb_msc_test/diskio.c`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/blob/main/source/usb_msc_test/diskio.c) | FatFS disk driver over `tuh_msc_read10`/`tuh_msc_write10` with `5000 ms` timeout and disconnect guard. |
 | [`source/usb_msc_test/third_party/fatfs/source/ffconf.h`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/blob/main/source/usb_msc_test/third_party/fatfs/source/ffconf.h) | FatFS config (`FF_CODE_PAGE=932`, `FF_USE_LFN=0`, `FF_MIN_SS=FF_MAX_SS=512`, `FF_FS_READONLY=0`, `FF_FS_NORTC=0`). |
-| [`source/burn-in-test/`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/tree/main/source/burn-in-test) | Placeholder for hardware burn-in / smoke-test firmware aligned to carrier PCB `rev 1.3`. |
+| [`source/burn-in-test/`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/tree/main/source/burn-in-test) | Placeholder for hardware burn-in / smoke-test firmware aligned to carrier PCB `v1.7.1`. |
 | [`zensical.toml`](https://github.com/tolmanam/Visitor-Satisfaction-Survey/blob/main/zensical.toml) | Documentation site configuration, navigation, and Markdown extensions. |
 
 ## Standard Build & Verification Commands
 
 ```bash
-# Rebuild firmware (incremental — run a clean cmake -S/-B reconfigure once after moving under source/)
+# Rebuild firmware (CMakeCache.txt is already configured for source/usb_msc_test)
 cmake --build /home/amtolma/sandbox/nature-center/source/usb_msc_test/build
 
 # Verify firmware size and UF2 output
@@ -84,7 +84,7 @@ arm-none-eabi-nm /home/amtolma/sandbox/nature-center/source/usb_msc_test/build/u
 uv run zensical build --clean
 ```
 
-## Expected Baseline Numbers (Dec 24, 2026 Build)
+## Expected Baseline Numbers (Dec 29, 2026 Build)
 
 ```text
    text    data     bss     dec     hex filename

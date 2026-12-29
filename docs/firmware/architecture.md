@@ -88,6 +88,8 @@ stateDiagram-v2
 
 Before migrating to the Pico SDK, an Arduino-Pico smoke test verified basic hardware I/O:
 
-- Non-blocking `millis()` LED alternation (`GP16` vs. `GP27`).
-- Non-repeating `SoundPreset` passive piezo sequencer (`GP26` on bench jumper — **must move to `GP29`** for the carrier PCB).
-- `Serial1` NMEA `RMC`/`GGA` fix-status check at `9600` baud.
+- Non-blocking `millis()` LED alternation (`GP16` vs. `GP27` — **button LEDs on carrier `v1.7.1` are `GP9`, `GP10`, `GP26–GP28`**).
+- Non-repeating `SoundPreset` passive piezo sequencer (`GP26` on bench jumper — **must move to `GP29`** for carrier `v1.7.1`).
+- `Serial1` NMEA `RMC`/`GGA` fix-status check at `9600` baud (`UART0` on `GP0`/`GP1` → `U3.1`/`U3.2`).
+
+*(Note: `source/usb_msc_test/` only drives `GP12`/`GP13` PIO-USB and `GP16` WS2812, so it has no pinout conflict with carrier `v1.7.1`.)*
