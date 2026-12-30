@@ -59,42 +59,42 @@
     <text x="342" y="242" fill="#f8fafc" font-weight="700">GP29</text>
     <line x1="255" y1="238" x2="321" y2="238" stroke="#ec4899" stroke-width="2"/>
     <rect x="30" y="225" width="225" height="26" rx="4" fill="#500724" stroke="#ec4899" stroke-width="1.2"/>
-    <text x="142.5" y="242" text-anchor="middle" fill="#fbcfe8">BUZZER_GP29 → J5 P1 (+)</text>
+    <text x="142.5" y="242" text-anchor="middle" fill="#fbcfe8">BUZZER_GP29 → J4 P1 (+)</text>
 
     <!-- Pin 5: GP28 -->
     <circle cx="328" cy="270" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
     <text x="342" y="274" fill="#f8fafc" font-weight="700">GP28</text>
     <line x1="255" y1="270" x2="321" y2="270" stroke="#eab308" stroke-width="2"/>
     <rect x="30" y="257" width="225" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
-    <text x="142.5" y="274" text-anchor="middle" fill="#fef08a">LED5_GP28 → J4 P5 (+)</text>
+    <text x="142.5" y="274" text-anchor="middle" fill="#fef08a">LED5_GP28 → J3 P11 (+)</text>
 
     <!-- Pin 6: GP27 -->
     <circle cx="328" cy="302" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
     <text x="342" y="306" fill="#f8fafc" font-weight="700">GP27</text>
     <line x1="255" y1="302" x2="321" y2="302" stroke="#eab308" stroke-width="2"/>
     <rect x="30" y="289" width="225" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
-    <text x="142.5" y="306" text-anchor="middle" fill="#fef08a">LED4_GP27 → J4 P4 (+)</text>
+    <text x="142.5" y="306" text-anchor="middle" fill="#fef08a">LED4_GP27 → J3 P10 (+)</text>
 
     <!-- Pin 7: GP26 -->
     <circle cx="328" cy="334" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
     <text x="342" y="338" fill="#f8fafc" font-weight="700">GP26</text>
     <line x1="255" y1="334" x2="321" y2="334" stroke="#eab308" stroke-width="2"/>
     <rect x="30" y="321" width="225" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
-    <text x="142.5" y="338" text-anchor="middle" fill="#fef08a">LED3_GP26 → J4 P3 (+)</text>
+    <text x="142.5" y="338" text-anchor="middle" fill="#fef08a">LED3_GP26 → J3 P9 (+)</text>
 
     <!-- Pin 8: GP10 -->
     <circle cx="328" cy="366" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
     <text x="342" y="370" fill="#f8fafc" font-weight="700">GP10</text>
     <line x1="255" y1="366" x2="321" y2="366" stroke="#eab308" stroke-width="2"/>
     <rect x="30" y="353" width="225" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
-    <text x="142.5" y="370" text-anchor="middle" fill="#fef08a">LED2_GP10 → J4 P2 (+)</text>
+    <text x="142.5" y="370" text-anchor="middle" fill="#fef08a">LED2_GP10 → J3 P8 (+)</text>
 
     <!-- Pin 9: GP9 -->
     <circle cx="328" cy="398" r="7" fill="#eab308" stroke="#fef08a" stroke-width="1.2"/>
     <text x="342" y="402" fill="#f8fafc" font-weight="700">GP9</text>
     <line x1="255" y1="398" x2="321" y2="398" stroke="#eab308" stroke-width="2"/>
     <rect x="30" y="385" width="225" height="26" rx="4" fill="#422006" stroke="#eab308" stroke-width="1.2"/>
-    <text x="142.5" y="402" text-anchor="middle" fill="#fef08a">LED1_GP9 → J4 P1 (+)</text>
+    <text x="142.5" y="402" text-anchor="middle" fill="#fef08a">LED1_GP9 → J3 P7 (+)</text>
   </g>
 
   <!-- Right Header (U1 Pins 18..10, top to bottom: y = 142..398, step 32) -->

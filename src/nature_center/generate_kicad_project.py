@@ -5,10 +5,10 @@ Nature Center GPS Button-Logging Carrier Board:
   - U1: Waveshare RP2350-USB-A (17.50mm x 33.00mm, 2x 1x09 2.54mm sockets, 15.24mm row spacing)
   - U2: Pico-UPS-B socket (21.00mm x 51.00mm, 2x 1x20 2.54mm sockets, 17.78mm row spacing)
   - U3: Pico-GPS-L76X socket (21.00mm x 55.95mm, 2x 1x20 2.54mm sockets, 17.78mm row spacing)
-  - J1: Adafruit USB-C Breakout PID 4090 (rotated toward right edge, M2 holes + outline)
-  - J2-J5: Bottom-edge JST-XH 2.54mm bank with silkscreen labels & strain-relief margin
+  - J1: Adafruit PID 6153 USB-C screw panel mount -> 6-pin JST-PH 2.00mm (internal 5.1k CC pulldowns; VBUS_IN + GND only)
+  - J2-J4: Bottom-edge JST-XH 2.54mm bank (DOOR_VSYS_2P, combined BTN_LED_12P, BUZZER_2P) with strain-relief margin
   - H1-H4: 4x M3 Mounting Holes
-  - Board Outline: 145.00mm x 88.00mm (origin 50, 40)
+  - Board Outline: 100.00mm x 85.00mm (origin 50, 40)
 """
 
 import os
@@ -158,32 +158,30 @@ def make_sch():
             ("Pin 39: VSYS", "VSYS_UPS"),
             ("Pin 40: VBUS", "VBUS_IN"),
         ]),
-        ("J1: Adafruit USB-C Breakout (PID 4090)", 125, 105, [
-            ("1: VBUS", "VBUS_IN"),
-            ("2: GND", "GND"),
-            ("3-6: CC1/CC2/D+/D- (NC)", ""),
+        ("J1: Adafruit PID 6153 USB-C Panel Mount (1x06 JST-PH 2.0mm)", 125, 105, [
+            ("1: VBUS (Red)", "VBUS_IN"),
+            ("2: GND (Black)", "GND"),
+            ("3-6: D-/D+/CC1/CC2 (NC; internal 5.1k Rd)", ""),
         ]),
         ("J2: Door Interlock Switch (1x02 JST-XH)", 125, 130, [
             ("1: COM (VSYS from UPS)", "VSYS_UPS"),
             ("2: NO (Switched 5V to MCU)", "VSYS_MCU"),
         ]),
-        ("J3: 5x Arcade Button Switches (1x06 JST-XH)", 225, 30, [
+        ("J3: 5x Illuminated Arcade Buttons (1x12 JST-XH)", 225, 30, [
             ("1: BTN1_NO", "BTN1_GP4"),
             ("2: BTN2_NO", "BTN2_GP5"),
             ("3: BTN3_NO", "BTN3_GP6"),
             ("4: BTN4_NO", "BTN4_GP7"),
             ("5: BTN5_NO", "BTN5_GP8"),
-            ("6: COM_GND", "GND"),
+            ("6: SW_COM_GND", "GND"),
+            ("7: LED1+", "LED1_GP9"),
+            ("8: LED2+", "LED2_GP10"),
+            ("9: LED3+", "LED3_GP26"),
+            ("10: LED4+", "LED4_GP27"),
+            ("11: LED5+", "LED5_GP28"),
+            ("12: LED_GND", "GND"),
         ]),
-        ("J4: 5x Arcade Button LEDs (1x06 JST-XH)", 225, 85, [
-            ("1: LED1+", "LED1_GP9"),
-            ("2: LED2+", "LED2_GP10"),
-            ("3: LED3+", "LED3_GP26"),
-            ("4: LED4+", "LED4_GP27"),
-            ("5: LED5+", "LED5_GP28"),
-            ("6: LED_GND", "GND"),
-        ]),
-        ("J5: Passive Piezo Buzzer (1x02 JST-XH)", 225, 140, [
+        ("J4: Passive Piezo Buzzer (1x02 JST-XH)", 225, 95, [
             ("1: BUZZER+", "BUZZER_GP29"),
             ("2: BUZZER-", "GND"),
         ]),
@@ -202,14 +200,14 @@ def make_sch():
     return f"""(kicad_sch
   (version 20231120)
   (generator "nature_center_carrier_gen")
-  (generator_version "1.7.1")
+  (generator_version "1.9")
   (uuid "{uid()}")
   (paper "A4")
   (title_block
     (title "Nature Center GPS Button-Logging Carrier PCB")
-    (date "2026-12-29")
-    (rev "1.7.1")
-    (comment 1 "Flat layout: RP2350-USB-A + Pico-UPS-B + Pico-GPS-L76X + PID 4090")
+    (date "2026-12-30")
+    (rev "1.9")
+    (comment 1 "Compact 100x85mm flat layout: PID 6153 JST-PH + combined BTN_LED_12P")
   )
 {body}
 )
@@ -309,28 +307,21 @@ def make_footprint_single_row(ref, val, lib_name, x, y, pin_nets, is_jst=True, a
   )"""
 
 
-def make_footprint_usbc_4090(ref, x, y, pin_nets, angle=180.0):
-    """1x06 2.54mm header with physical Adafruit PID 4090 outline and M2 holes."""
-    pads = [pad_thru(str(i + 1), 0.0, i * 2.54, net) for i, net in enumerate(pin_nets)]
-    h = (len(pin_nets) - 1) * 2.54
+def make_footprint_jst_ph(ref, val, lib_name, x, y, pin_nets, angle=0.0):
+    """Vertical JST-PH 2.00mm shrouded header (used for J1 PID 6153 power entry)."""
+    pads = [pad_thru(str(i + 1), 0.0, i * 2.00, net, drill=0.75, size=1.35) for i, net in enumerate(pin_nets)]
+    h = (len(pin_nets) - 1) * 2.00
 
-    body_x1, body_x2 = -14.0, 1.4
-    body_y1, body_y2 = -1.6, h + 1.6
+    body_x1, body_x2 = -1.70, 2.80
+    body_y1, body_y2 = -1.95, h + 1.95
     fab_box = fp_rect(body_x1, body_y1, body_x2, body_y2, layer="F.Fab", width=0.12)
     silk_box = fp_rect(body_x1 - 0.15, body_y1 - 0.15, body_x2 + 0.15, body_y2 + 0.15, layer="F.SilkS", width=0.15)
 
-    m2_holes = []
-    for hy in (1.2, h - 1.2):
-        m2_holes.append(
-            f'    (pad "" np_thru_hole circle (at -11.5 {hy:.2f}) (size 2.05 2.05) (drill 2.05) '
-            f'(layers "*.Cu" "*.Mask") (uuid "{uid()}"))'
-        )
-
-    t_ref = fp_text("reference", ref, -6.3, -3.5)
-    t_val = fp_text("value", "Adafruit_USBC_4090", -6.3, h + 3.8, "F.Fab")
+    t_ref = fp_text("reference", ref, 0.55, -3.5)
+    t_val = fp_text("value", val, 0.55, h + 3.5, "F.SilkS")
     rot_clause = f" {angle:.1f}" if angle else ""
 
-    return f"""  (footprint "Module_Breakout:Adafruit_USB_C_4090" (layer "F.Cu")
+    return f"""  (footprint "{lib_name}" (layer "F.Cu")
     (at {x:.3f} {y:.3f}{rot_clause})
     (uuid "{uid()}")
 {t_ref}
@@ -338,7 +329,6 @@ def make_footprint_usbc_4090(ref, x, y, pin_nets, angle=180.0):
 {fab_box}
 {silk_box}
 {chr(10).join(pads)}
-{chr(10).join(m2_holes)}
   )"""
 
 
@@ -357,7 +347,7 @@ def make_mounting_hole(ref, x, y):
 def make_pcb():
     nets_decl = "\n".join([f'  (net {idx} "{name}")' for idx, name in NETS])
 
-    bx, by, bw, bh = 50.0, 40.0, 145.0, 88.0
+    bx, by, bw, bh = 50.0, 40.0, 100.0, 85.0
     edge_lines = []
     corners = [
         (bx, by, bx + bw, by),
@@ -371,12 +361,12 @@ def make_pcb():
             f'(stroke (width 0.15) (type solid)) (layer "Edge.Cuts") (uuid "{uid()}"))'
         )
 
-    sr_y = by + bh - 12.0
+    sr_y = by + bh - 10.0
     strain_relief = [
-        f'  (gr_line (start {bx + 12.0:.2f} {sr_y:.2f}) (end {bx + bw - 12.0:.2f} {sr_y:.2f}) '
+        f'  (gr_line (start {bx + 10.0:.2f} {sr_y:.2f}) (end {bx + bw - 10.0:.2f} {sr_y:.2f}) '
         f'(stroke (width 0.15) (type dash)) (layer "Cmts.User") (uuid "{uid()}"))',
-        f'  (gr_text "STRAIN RELIEF MARGIN (10-12mm)" (at {bx + bw / 2.0:.2f} {by + bh - 4.0:.2f} 0) '
-        f'(layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1.2 1.2))))',
+        f'  (gr_text "STRAIN RELIEF MARGIN (10mm)" (at {bx + bw / 2.0:.2f} {by + bh - 3.5:.2f} 0) '
+        f'(layer "F.SilkS") (uuid "{uid()}") (effects (font (size 1.1 1.1))))',
     ]
 
     u1_nets = [
@@ -388,7 +378,7 @@ def make_pcb():
     u1 = make_footprint_dual_row(
         "U1", "Waveshare_RP2350_USB_A",
         "Connector_PinSocket_2.54mm:PinSocket_2x09_P2.54mm_Vertical",
-        62.0, 56.0, 9, RP2350_ROW_SPACING,
+        60.0, 48.0, 9, RP2350_ROW_SPACING,
         board_w=17.50, board_h=33.00, pin_nets=u1_nets, top_overhang=2.88
     )
 
@@ -402,7 +392,7 @@ def make_pcb():
     u2 = make_footprint_dual_row(
         "U2", "Pico_UPS_B_Socket",
         "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical",
-        98.0, 50.0, 20, PICO40_ROW_SPACING,
+        88.0, 49.5, 20, PICO40_ROW_SPACING,
         board_w=21.00, board_h=51.00, pin_nets=u2_nets, top_overhang=4.80
     )
 
@@ -415,35 +405,37 @@ def make_pcb():
     u3 = make_footprint_dual_row(
         "U3", "Pico_GPS_L76X_Socket",
         "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical",
-        136.0, 50.0, 20, PICO40_ROW_SPACING,
+        119.0, 50.5, 20, PICO40_ROW_SPACING,
         board_w=21.00, board_h=55.95, pin_nets=u3_nets, top_overhang=5.82
     )
 
-    # J1 rotated 180 deg so its -X body extends toward the right edge (+X)
-    j1 = make_footprint_usbc_4090("J1", 173.0, 62.0, ["VBUS_IN", "GND", "", "", "", ""], angle=180.0)
-
-    bank_y = by + bh - 20.0
+    # Bottom-edge harness bank (all connectors along y = 111.0, rotated 90 deg, 11.55 mm strain-relief margin)
+    bank_y = by + bh - 14.0
+    # J1: Adafruit PID 6153 USB-C panel mount -> 6-pin JST-PH 2.00mm (internal 5.1k Rd pulldowns)
+    # Pin 1=Red(VBUS), 2=Black(GND), 3=White(D-), 4=Blue(D+), 5=Green(CC1), 6=Yellow(CC2)
+    j1 = make_footprint_jst_ph(
+        "J1", "USBC_IN_PH6",
+        "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical",
+        63.0, bank_y, ["VBUS_IN", "GND", "", "", "", ""], angle=90.0
+    )
     j2 = make_footprint_single_row(
         "J2", "DOOR_VSYS_2P",
         "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.54mm_Vertical",
-        66.0, bank_y, ["VSYS_UPS", "VSYS_MCU"], is_jst=True, angle=90.0
+        83.0, bank_y, ["VSYS_UPS", "VSYS_MCU"], is_jst=True, angle=90.0
     )
     j3 = make_footprint_single_row(
-        "J3", "BTN_SW_6P",
-        "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.54mm_Vertical",
-        86.0, bank_y, ["BTN1_GP4", "BTN2_GP5", "BTN3_GP6", "BTN4_GP7", "BTN5_GP8", "GND"],
+        "J3", "BTN_LED_12P",
+        "Connector_JST:JST_XH_B12B-XH-A_1x12_P2.54mm_Vertical",
+        96.0, bank_y, [
+            "BTN1_GP4", "BTN2_GP5", "BTN3_GP6", "BTN4_GP7", "BTN5_GP8", "GND",
+            "LED1_GP9", "LED2_GP10", "LED3_GP26", "LED4_GP27", "LED5_GP28", "GND",
+        ],
         is_jst=True, angle=90.0
     )
     j4 = make_footprint_single_row(
-        "J4", "BTN_LED_6P",
-        "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.54mm_Vertical",
-        118.0, bank_y, ["LED1_GP9", "LED2_GP10", "LED3_GP26", "LED4_GP27", "LED5_GP28", "GND"],
-        is_jst=True, angle=90.0
-    )
-    j5 = make_footprint_single_row(
-        "J5", "BUZZER_2P",
+        "J4", "BUZZER_2P",
         "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.54mm_Vertical",
-        152.0, bank_y, ["BUZZER_GP29", "GND"], is_jst=True, angle=90.0
+        134.0, bank_y, ["BUZZER_GP29", "GND"], is_jst=True, angle=90.0
     )
 
     holes = "\n".join([
@@ -456,7 +448,7 @@ def make_pcb():
     return f"""(kicad_pcb
   (version 20240108)
   (generator "nature_center_carrier_gen")
-  (generator_version "1.7.1")
+  (generator_version "1.9")
   (general
     (thickness 1.6)
     (legacy_teardrops no)
@@ -495,7 +487,6 @@ def make_pcb():
 {j2}
 {j3}
 {j4}
-{j5}
 {holes}
 )
 """
@@ -515,7 +506,7 @@ def main():
         f.write(sch_text)
     with open(os.path.join(PROJECT_DIR, f"{PROJECT_NAME}.kicad_pcb"), "w") as f:
         f.write(pcb_text)
-    print(f"Updated KiCad project in ./{PROJECT_DIR}/ (v1.7.1: J1 angle 180, bottom bank J2-J5)")
+    print(f"Updated KiCad project in ./{PROJECT_DIR}/ (v1.9: 100x85mm compact flat layout, J1-J4 bank)")
 
 
 if __name__ == "__main__":
