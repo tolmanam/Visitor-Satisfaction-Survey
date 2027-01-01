@@ -50,7 +50,7 @@ Per `docs/assets/RP2350-USB-A-Schematic.pdf`, only 15 of the RP2350A's 30 GPIOs 
 ## Smoke-Test vs. Carrier PCB Reconciliation
 
 !!! warning "Old Smoke-Test Script Uses Outdated Wiring"
-    The archived **Arduino-Pico smoke-test sketch** (not stored in this repo) used bench jumper wires that do **not** match the carrier PCB header order. Update these constants when creating `source/burn-in-test/` or porting logic into Pico SDK firmware. *(The current `source/usb_msc_test/` test only touches `GP12`, `GP13`, and `GP16`, so it has no pinout drift against `v1.9`.)*
+    The archived **Arduino-Pico smoke-test sketch** (not stored in this repo) used bench jumper wires that do **not** match the carrier PCB header order. Update these constants when creating `source/burn-in-test/` or porting logic into Pico SDK firmware. *(The current `source/usb_msc_test/` test uses `GP0`/`GP1`, `GP2`/`GP3`, `GP12`/`GP13`, `GP16`, `GP28`, and `GP29`, aligned with carrier PCB `v1.9`.)*
 
 | Pin | Old Smoke-Test Wiring | Carrier PCB `v1.9` (Authoritative) | Action Required |
 | :--- | :--- | :--- | :--- |

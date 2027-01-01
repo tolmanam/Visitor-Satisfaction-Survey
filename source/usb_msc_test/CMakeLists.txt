@@ -23,6 +23,9 @@ set(TINYUSB_PIO_USB_HCD
 add_executable(usb_msc_test
     main.c
     diskio.c
+    gps.c
+    audio.c
+    ups.c
     ${FATFS_SRC_DIR}/ff.c
     ${FATFS_SRC_DIR}/ffsystem.c
     ${FATFS_SRC_DIR}/ffunicode.c
@@ -42,6 +45,9 @@ target_include_directories(usb_msc_test PRIVATE
 target_link_libraries(usb_msc_test
     pico_stdlib
     hardware_pio
+    hardware_uart
+    hardware_pwm
+    hardware_i2c
     pico_pio_usb
     tinyusb_host
 )

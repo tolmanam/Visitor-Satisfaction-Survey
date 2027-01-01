@@ -9,10 +9,10 @@
 - GPS provides accurate UTC time and rough location to distinguish the 3 sites with zero user configuration.
 - USB thumb drive is the intended CSV export method for staff simplicity.
 
-## Current Status (Verified Dec 30, 2026)
-- Firmware `source/usb_msc_test/build/usb_msc_test.uf2` (112 KB, text=61024, bss=11032) BUILDS AND LINKS CLEANLY (CMakeCache configured under source/usb_msc_test/build).
-- The TinyUSB hcd_* linker mismatch from the initial handoff is RESOLVED. `usb_msc_test` only uses GP12/GP13/GP16 (no carrier pinout drift).
-- Pending: physical bench test of hello.txt write/sync/close, interior USB-A patch-panel jumper with FatFs, and door-interlock power-down behavior.
+## Current Status (Verified Dec 31, 2026)
+- Firmware `source/usb_msc_test/build/usb_msc_test.uf2` (155 KB, text=82828, bss=13080) BUILDS AND LINKS CLEANLY; combined GPS UART0 (GP0/GP1, gps.c), external LED (GP28), PWM audio sequencer (GP29, audio.c), and 3 s TESTLOG.CSV logger PASSED on hardware (17-19 sats, 3000 ms cadence, err_count=0). Initial Pico-UPS-B INA219 test returned ups_ok=0; Dec 31 rebuild adds companion timestamped UPSDIAG.CSV (step, SDK ret, detail, SDA/SCL levels, 0x08-0x77 I2C scan) to isolate root cause.
+- The TinyUSB hcd_* linker mismatch from the initial handoff is RESOLVED. `usb_msc_test` uses GP0/GP1/GP2/GP3/GP12/GP13/GP16/GP28/GP29 (aligned with carrier PCB v1.9).
+- Pending: physical bench test of combined TESTLOG.CSV/GPS/GP28/GP29 build, interior USB-A patch-panel jumper with FatFs, and door-interlock power-down behavior.
 - Hardware: KiCad 8/9/10 carrier PCB generator `src/nature_center/generate_kicad_project.py` v1.9 — compact flat, non-stacked 100 x 85 mm board (origin 50, 40; fits <=100x100 mm tier; H1-H4 M3; U1 RP2350-USB-A, U2 Pico-UPS-B, U3 Pico-GPS-L76X; bottom-edge bank J1-J4: J1 PID 6153 JST-PH 6P 2.00 mm w/ internal 5.1k Rd, J2 DOOR_VSYS_2P, J3 combined BTN_LED_12P, J4 BUZZER_2P; 10 mm strain-relief margin; balanced-parens assertion). Pending physical PID 6153 pin-1 check, USB-A plug depth below U1 (30.08 mm), U2/U3 net & overhang check, GND/VBUS_IN copper pours, and KiCad DRC.
 
 ## Environment & Constraints
@@ -43,10 +43,12 @@
 - GP9, GP10, GP26-GP28: 5x arcade button LEDs (3.3V active-HIGH direct drive, return J3.12 GND) -> J3.7-11 (BTN_LED_12P, JST-XH 12P)
 - GP29: Passive piezo buzzer (+ to GP29, - to J4.2 GND) -> J4.1 (BUZZER_2P, JST-XH 2P)
 - GP12 D+ / GP13 D-: Onboard PIO USB-A host flash bus (patch-panel jumper; USB-A end = 9.80 mm overhang, USB-C end = 2.88 mm overhang)
-- GP16: Onboard WS2812B-0807 RGB status LED (blue blink=waiting, amber=writing, green blink=OK, red fast blink=error)
+- GP16: Onboard WS2812B-0807 RGB status LED (RGB byte order `(r<<16)|(g<<8)|b`; blue blink=waiting, amber=writing, green blink=OK, red fast blink=error)
 
 ## CSV Schema
-utc_date,utc_time,latitude,longitude,fix_status,sentences,uptime_ms
+- `source/usb_msc_test` `TESTLOG.CSV`: seq,audio,utc_date,utc_time,latitude,longitude,fix_status,fix_quality,sats,sentences,uptime_ms,ups_ok,ups_v,ups_ma,ups_mw,ups_pct,err_count,last_err
+- `source/usb_msc_test` `UPSDIAG.CSV`: seq,utc_date,utc_time,uptime_ms,ups_ok,step,ret,detail,err_count,sda_idle,scl_idle,sda_post,scl_post,scan_count,scan_addrs,scan_timeout,bus_mv,current_ma,overflow
+- Target production core: utc_date,utc_time,latitude,longitude,fix_status,sentences,uptime_ms
 
 ## Docs Index
 - docs/index.md

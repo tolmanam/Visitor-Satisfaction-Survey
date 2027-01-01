@@ -25,7 +25,7 @@ cmake --build /home/amtolma/sandbox/nature-center/source/usb_msc_test/build
 ```
 
 !!! note "CMake cache path already matches `source/usb_msc_test/`"
-    `source/usb_msc_test/build/CMakeCache.txt` is configured for `/home/amtolma/sandbox/nature-center/source/usb_msc_test` and built cleanly on Dec 29, 2026 (`112 KB` `.uf2`). Only run the clean reconfigure below if you move the folder again or change `PICO_SDK_PATH` / toolchain versions.
+    `source/usb_msc_test/build/CMakeCache.txt` is configured for `/home/amtolma/sandbox/nature-center/source/usb_msc_test` and built cleanly on Dec 31, 2026 (`148 KB` `.uf2`). Only run the clean reconfigure below if you move the folder again or change `PICO_SDK_PATH` / toolchain versions.
 
 For a clean reconfigure (needed if the folder moves or `PICO_SDK_PATH` / toolchain changes):
 
@@ -41,11 +41,11 @@ cmake --build /home/amtolma/sandbox/nature-center/source/usb_msc_test/build
 
 ### Expected Output & Quick Verification
 
-Last verified build (Dec 29, 2026):
+Last verified build (Dec 31, 2026):
 
 ```text
    text    data     bss     dec     hex filename
-  61024       0   11032   72056   11978 usb_msc_test.elf
+  82828       0   13080   95908   176a4 usb_msc_test.elf
 ```
 
 ```bash

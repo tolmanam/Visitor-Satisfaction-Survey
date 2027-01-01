@@ -4,7 +4,7 @@ Firmware projects and hardware test sketches for the **Waveshare RP2350-USB-A** 
 
 | Folder | Purpose | Status |
 | :--- | :--- | :--- |
-| [`usb_msc_test/`](usb_msc_test/) | Pico SDK + TinyUSB `0.18.0` + Pico-PIO-USB + FatFS host test (`hello.txt` writer) | Builds cleanly (`83/83`, `112 KB`); awaiting bench test |
+| [`usb_msc_test/`](usb_msc_test/) | Pico SDK + TinyUSB `0.18.0` + Pico-PIO-USB + FatFS integration test (GPS `UART0`, `GP28` LED, `GP29` audio, 3 s `TESTLOG.CSV` logger) | Builds cleanly (`148 KB`); hardware verified (`seq 1–24`, `err_count=0`, 15–16 sats); RGB color-order + safe-write fixes awaiting re-flash |
 | [`burn-in-test/`](burn-in-test/) | Hardware burn-in / smoke-test firmware matching carrier PCB `v1.9` pinout | Placeholder — ready for test code |
 
 ## Important Hardware Notes
@@ -17,5 +17,5 @@ Firmware projects and hardware test sketches for the **Waveshare RP2350-USB-A** 
   - `GP29`: Passive piezo buzzer (PWM / tone, `J4.1`)
   - `GP12` / `GP13`: Onboard USB-A host (`PIO0`, `120 MHz` `clk_sys`) — interior patch-panel jumper to enclosure wall
   - `GP16`: Onboard WS2812B-0807 RGB LED (`PIO1`)
-- **Firmware status:** `usb_msc_test/` only uses `GP12`/`GP13` and `GP16` (no conflict with carrier nets) and builds cleanly under `source/usb_msc_test/build/`. The archived Arduino-Pico smoke test swapped `GP26` (buzzer) and `GP27` (LED); do **not** copy those pins into `burn-in-test/` or production firmware.
+- **Firmware status:** `usb_msc_test/` uses `GP0`/`GP1` (GPS `UART0`), `GP12`/`GP13` (PIO-USB), `GP16` (WS2812), `GP28` (`LED5_GP28`), and `GP29` (`BUZZER_GP29`) — all aligned with carrier PCB `v1.9` — and builds cleanly under `source/usb_msc_test/build/`. The archived Arduino-Pico smoke test swapped `GP26` (buzzer) and `GP27` (LED); do **not** copy those pins into `burn-in-test/` or production firmware.
 - **Power safety:** `RP2350-USB-A` ties USB-C `VBUS`, header `5V` (`VSYS`), and USB-A `VBUS` directly together with no backfeed diode. **Treat the RP2350 USB-C port as a service-only lead when `VSYS_MCU` is off.**

@@ -29,13 +29,14 @@ Using `source/usb_msc_test/build/usb_msc_test.uf2`:
 - [ ] Flash `usb_msc_test.uf2` via ChromeOS Files drag-and-drop to `RP2350`.
 - [ ] Insert a FAT32-formatted USB-A flash drive into the RP2350-USB-A port (`GP12`/`GP13`).
 - [ ] Power-cycle (cold boot) and observe `GP16` WS2812:
-  - [ ] Starts with **blue blink** (`500 ms`)
-  - [ ] Transitions briefly to **amber solid** while writing
-  - [ ] Settles on **green blink** (`500 ms`)
+  - [ ] Starts with **blue blink** (`500 ms`) while `GP28` alternates opposite `GP16`
+  - [ ] Pulses **amber** briefly on each 3-second write, then plays a non-repeating audio preset on `GP29`
+  - [ ] Blinks **green** (`500 ms`) between writes
 - [ ] Power off via door/VSYS switch, remove the flash drive, and mount it on a desktop computer.
 - [ ] Verify:
   - [ ] No filesystem dirty bit / repair warning on desktop mount.
-  - [ ] `hello.txt` exists and contains `hello world from RP2350-USB-A`.
+  - [ ] `TESTLOG.CSV` exists with header `seq,audio,utc_date,utc_time,latitude,longitude,fix_status,fix_quality,sats,sentences,uptime_ms,ups_ok,ups_v,ups_ma,ups_mw,ups_pct,err_count,last_err` and valid incrementing rows (with `sentences > 0` when GPS is attached, valid UTC date/time/lat/lon once fixed, and `ups_ok=1` with voltage/current/power/SoC when `Pico-UPS-B` is attached or `ups_ok=0` with blank UPS columns otherwise).
+  - [ ] `UPSDIAG.CSV` exists with header `seq,utc_date,utc_time,uptime_ms,ups_ok,step,ret,detail,err_count,sda_idle,scl_idle,sda_post,scl_post,scan_count,scan_addrs,scan_timeout,bus_mv,current_ma,overflow` matching each `seq` timestamp.
 - [ ] Repeat once with the drive **already plugged in at cold boot**, and once **hot-plugged after boot**.
 
 ## Phase 2: 4-Step Thumb-Drive Qualification Plan
